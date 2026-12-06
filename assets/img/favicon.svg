@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
+  <!-- Open geometric D in brand navy (#213759) -->
+  <path d="M13 17h15c9.94 0 18 6.72 18 15s-8.06 15-18 15H13V33h6.5v7.5H28c6.2 0 11.2-3.8 11.2-8.5S34.2 23.5 28 23.5H13V17z" fill="#213759"/>
+  <!-- Brand crimson red accent ring (#E91E30) -->
+  <circle cx="48.5" cy="15.5" r="5" fill="#E91E30"/>
+</svg>
