@@ -104,6 +104,7 @@ def main() -> None:
     # robots.txt
     robots_txt = f"""User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: {SITE_URL}/sitemap.xml
 """

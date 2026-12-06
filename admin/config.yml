@@ -1,0 +1,77 @@
+backend:
+  name: github
+  repo: studiosigma/dojo
+  branch: main
+  # Opsional untuk login OAuth 1-klik: deploy sveltia-cms-auth di Cloudflare Workers
+  # lalu aktifkan baris di bawah tanpa trailing slash:
+  # base_url: https://dojo-cms-auth.workers.dev
+
+site_url: https://dojo.site
+display_url: https://dojo.site
+locale: id
+
+media_folder: "assets/img/insight"
+public_folder: "/assets/img/insight"
+
+collections:
+  - name: "insight"
+    label: "Artikel Insight"
+    label_singular: "Artikel"
+    folder: "content/insight"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} ({{category}} · {{date}})"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - label: "Judul Artikel (H1)"
+        name: "title"
+        widget: "string"
+        required: true
+
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options:
+          - "Website"
+          - "SEO"
+          - "Google Ads"
+          - "Meta Ads"
+          - "Strategi Ads"
+        default: "Website"
+        required: true
+
+      - label: "Tanggal Publikasi"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: true
+
+      - label: "Estimasi Waktu Baca"
+        name: "read_time"
+        widget: "string"
+        default: "4 menit baca"
+        required: false
+        hint: "Contoh: 5 menit baca (jika dikosongkan akan dihitung otomatis)"
+
+      - label: "Meta Description (SEO Google)"
+        name: "meta_desc"
+        widget: "text"
+        required: true
+        hint: "Tulis ringkasan alami 140–160 karakter untuk hasil pencarian Google."
+
+      - label: "Ringkasan Kartu (Excerpt)"
+        name: "excerpt"
+        widget: "text"
+        required: true
+        hint: "Ringkasan 1–2 kalimat yang tampil pada daftar artikel di halaman /insight/."
+
+      - label: "Isi Artikel"
+        name: "body"
+        widget: "markdown"
+        required: true
+        hint: "Gunakan Heading 2 (##), poin daftar, dan link internal ke /layanan/website/, /layanan/seo/, /layanan/google-ads/, /layanan/meta-ads/, atau /harga/."
