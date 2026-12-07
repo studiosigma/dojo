@@ -267,7 +267,7 @@ def build_portfolio_page() -> str:
                   <div class="project-row-label">Solution</div>
                   <p class="project-row-val">{html.escape(p['solution'])}</p>
                 </div>
-                <div>
+                <div class="project-row-result">
                   <div class="project-row-label">Result</div>
                   <p class="project-row-val">{html.escape(p['result'])}</p>
                 </div>
@@ -484,6 +484,7 @@ def build_article_page(art: dict) -> str:
     )
 
     body_html = f"""
+    <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" data-reading-progress></div></div>
     <article>
       <section class="section section-hero">
         <div class="container container-narrow">

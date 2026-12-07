@@ -214,9 +214,18 @@
       const descEl = finder.querySelector('[data-finder-desc]');
       const linkEl = finder.querySelector('[data-finder-link]');
       const waEl = finder.querySelector('[data-finder-wa]');
+      const sectionScope = finder.closest('section') || document;
+      const journeyStepBtns = sectionScope.querySelectorAll('[data-journey-preset]');
 
       let currentStatus = 'no-site';
       let currentGoal = 'credibility';
+
+      function syncJourneyStepHighlight() {
+        const key = `${currentStatus}|${currentGoal}`;
+        journeyStepBtns.forEach((stepBtn) => {
+          stepBtn.classList.toggle('is-selected', stepBtn.getAttribute('data-journey-preset') === key);
+        });
+      }
 
       function updateFinder() {
         const key = `${currentStatus}|${currentGoal}`;
@@ -231,12 +240,14 @@
         if (waEl) {
           waEl.setAttribute('href', `https://wa.me/${waNumber}?text=${encodeURIComponent(rec.waMsg)}`);
         }
+        statusBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-status') === currentStatus));
+        goalBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-goal') === currentGoal));
+        syncJourneyStepHighlight();
       }
 
       statusBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           currentStatus = btn.getAttribute('data-status');
-          statusBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
           updateFinder();
         });
       });
@@ -244,13 +255,54 @@
       goalBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           currentGoal = btn.getAttribute('data-goal');
-          goalBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
           updateFinder();
+        });
+      });
+
+      journeyStepBtns.forEach((stepBtn) => {
+        stepBtn.addEventListener('click', () => {
+          const preset = stepBtn.getAttribute('data-journey-preset') || '';
+          const parts = preset.split('|');
+          if (parts.length === 2) {
+            currentStatus = parts[0];
+            currentGoal = parts[1];
+            updateFinder();
+          }
         });
       });
 
       updateFinder();
     });
+  }
+
+  // Article reading progress bar
+  const progressBar = document.querySelector('[data-reading-progress]');
+  const articleEl = document.querySelector('article');
+  if (progressBar && articleEl) {
+    let ticking = false;
+    function updateProgress() {
+      ticking = false;
+      const rect = articleEl.getBoundingClientRect();
+      const total = articleEl.offsetHeight - window.innerHeight * 0.45;
+      if (total <= 0) {
+        progressBar.style.width = '100%';
+        return;
+      }
+      const scrolled = Math.max(0, -rect.top);
+      const pct = Math.min(100, Math.max(0, (scrolled / total) * 100));
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true }
+    );
+    updateProgress();
   }
 
   // WhatsApp conversion click tracking hook (GA4 / GTM ready)

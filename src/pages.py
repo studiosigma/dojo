@@ -303,35 +303,35 @@ def build_homepage() -> str:
         </div>
 
         <div class="journey-track reveal">
-          <div class="journey-step">
+          <button type="button" class="journey-step journey-step-btn is-selected" data-journey-preset="no-site|credibility">
             <span class="journey-num">01</span>
             <span class="journey-phase">BUILD</span>
             <div class="journey-name">Website</div>
-          </div>
+          </button>
           {connector}
-          <div class="journey-step">
+          <button type="button" class="journey-step journey-step-btn" data-journey-preset="has-site|seo">
             <span class="journey-num">02</span>
             <span class="journey-phase">GET FOUND</span>
             <div class="journey-name">SEO</div>
-          </div>
+          </button>
           {connector}
-          <div class="journey-step">
+          <button type="button" class="journey-step journey-step-btn" data-journey-preset="has-site|leads">
             <span class="journey-num">03</span>
             <span class="journey-phase">CAPTURE</span>
             <div class="journey-name">Google Ads</div>
-          </div>
+          </button>
           {connector}
-          <div class="journey-step">
+          <button type="button" class="journey-step journey-step-btn" data-journey-preset="has-site|awareness">
             <span class="journey-num">04</span>
             <span class="journey-phase">CREATE DEMAND</span>
             <div class="journey-name">Meta Ads</div>
-          </div>
+          </button>
           {connector}
-          <div class="journey-step journey-step-final">
+          <button type="button" class="journey-step journey-step-btn journey-step-final" data-journey-preset="has-site|credibility">
             <span class="journey-num">05</span>
             <span class="journey-phase">GROW</span>
             <div class="journey-name">Optimization</div>
-          </div>
+          </button>
         </div>
 
         {render_journey_finder("home-journey-finder")}
@@ -468,7 +468,7 @@ def build_homepage() -> str:
                   <div class="project-row-label">Solution</div>
                   <p class="project-row-val">{html.escape(p['solution'])}</p>
                 </div>
-                <div>
+                <div class="project-row-result">
                   <div class="project-row-label">Result</div>
                   <p class="project-row-val">{html.escape(p['result'])}</p>
                 </div>

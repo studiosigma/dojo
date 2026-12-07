@@ -151,7 +151,7 @@ h1, h2, h3, h4, p {
     padding: 56px 0;
   }
   .section-hero {
-    padding: 40px 0 56px;
+    padding: 28px 0 44px;
   }
 }
 
@@ -581,7 +581,32 @@ h3, .h3 {
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .hero-pillars {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .hero-cta {
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .hero-cta .btn {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+  .hero-trust-row {
+    margin-top: 20px;
+    padding-top: 14px;
+    gap: 6px 14px;
+    font-size: 12px;
   }
 }
 
@@ -748,8 +773,31 @@ h3, .h3 {
 }
 
 @media (max-width: 560px) {
+  .schematic-head {
+    padding: 11px 14px;
+  }
+  .schematic-body {
+    padding: 14px;
+    gap: 5px;
+  }
+  .flow-node {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+  .flow-node-left {
+    gap: 9px;
+  }
+  .flow-label {
+    font-size: 13px;
+  }
+  .flow-sub {
+    font-size: 11px;
+  }
   .flow-split {
-    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .schematic-metric {
+    padding: 10px 12px;
   }
 }
 
@@ -1043,7 +1091,14 @@ a.hairline-cell:hover .hairline-link {
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  transition: background-color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.journey-step-btn {
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  cursor: pointer;
 }
 
 .section-navy .journey-step {
@@ -1053,8 +1108,18 @@ a.hairline-cell:hover .hairline-link {
 }
 
 .section-navy .journey-step:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.section-navy .journey-step-btn.is-selected:not(.journey-step-final) {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.section-navy .journey-step-final.is-selected {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
 }
 
 .section-navy .journey-num {
@@ -1284,6 +1349,10 @@ a.hairline-cell:hover .hairline-link {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  min-height: 252px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* Mini UI Preview Cards inside Service Showcase */
@@ -1492,6 +1561,9 @@ a.hairline-cell:hover .hairline-link {
   .service-row-reverse .service-visual {
     order: 0;
   }
+  .service-visual {
+    min-height: auto;
+  }
 }
 
 .bundle-price {
@@ -1562,6 +1634,42 @@ a.hairline-cell:hover .hairline-link {
   font-size: 14px;
   line-height: 1.55;
   color: var(--text-secondary);
+}
+
+.project-row-result {
+  margin-top: 2px;
+  padding: 12px 14px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.project-row-result .project-row-label {
+  color: var(--accent);
+}
+
+.project-row-result .project-row-val {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Reading Progress Bar for Insight Articles */
+.reading-progress {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 51;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent);
+  transition: width 80ms linear;
 }
 
 /* Process Timeline */
