@@ -719,16 +719,19 @@ def build_service_page(svc: dict) -> str:
     {render_final_cta(secondary_href="/harga/", secondary_label="Lihat Harga")}
     """
 
+    service_url = f"{SITE_URL}/layanan/{svc['slug']}/"
     service_schema = {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": svc["h1"],
         "serviceType": svc["name"],
+        "url": service_url,
         "description": svc["meta_desc"],
         "provider": {"@type": "Organization", "name": "DOJO", "url": SITE_URL},
         "areaServed": {"@type": "Country", "name": "Indonesia"},
         "offers": {
             "@type": "Offer",
+            "url": service_url,
             "priceCurrency": "IDR",
             "price": svc["price_idr"],
             "description": f"{svc['price']} {svc['price_unit']}",

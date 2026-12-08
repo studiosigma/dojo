@@ -262,6 +262,7 @@ def render_page(
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="{robots}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta name="theme-color" content="#213759">
 
   <!-- Open Graph -->
   <meta property="og:type" content="{og_type}">
@@ -272,6 +273,7 @@ def render_page(
   <meta property="og:image" content="{og_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DOJO — Digital Optimization Journey untuk UMKM">
   <meta property="og:locale" content="id_ID">
 
   <!-- Twitter Card -->
@@ -279,6 +281,7 @@ def render_page(
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="{og_image}">
+  <meta name="twitter:image:alt" content="DOJO — Digital Optimization Journey untuk UMKM">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

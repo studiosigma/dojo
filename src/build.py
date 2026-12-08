@@ -64,22 +64,24 @@ def main() -> None:
     privacy = build_legal_page(
         "Privacy Policy",
         "kebijakan-privasi",
-        "Kebijakan privasi DOJO mengenai pengelolaan data konsultasi dan informasi bisnis.",
+        "Kebijakan privasi DOJO mengenai pengumpulan, penggunaan, dan perlindungan data konsultasi bisnis UMKM yang dibagikan secara sukarela.",
         [
             ("Informasi yang Kami Kumpulkan", "DOJO hanya menerima informasi yang Anda bagikan secara sukarela saat melakukan konsultasi melalui WhatsApp atau saluran kontak resmi kami, seperti nama, nama bisnis, tautan website, dan kebutuhan layanan."),
             ("Penggunaan Informasi", "Informasi tersebut digunakan semata-mata untuk memahami kebutuhan bisnis Anda, menyusun rekomendasi strategi digital, dan menjalankan layanan yang disepakati."),
             ("Kerahasiaan Data", "Kami tidak menjual, menyewakan, atau membagikan data bisnis Anda kepada pihak ketiga di luar kebutuhan teknis pengerjaan proyek yang telah Anda setujui."),
         ],
+        seo_title="Privacy Policy — Kebijakan Privasi",
     )
     terms = build_legal_page(
         "Terms & Conditions",
         "syarat-ketentuan",
-        "Syarat dan ketentuan umum penggunaan layanan DOJO untuk UMKM.",
+        "Syarat dan ketentuan umum layanan Website, SEO, Google Ads, dan Meta Ads di DOJO, termasuk ruang lingkup kerja dan pemisahan budget iklan.",
         [
             ("Ruang Lingkup Layanan", "Setiap layanan Website, SEO, Meta Ads, dan Google Ads dikerjakan sesuai scope yang disepakati secara tertulis sebelum proyek dimulai."),
             ("Biaya & Advertising Budget", "Management fee DOJO terpisah dari advertising budget untuk platform iklan seperti Google Ads dan Meta Ads. Advertising budget dibayarkan langsung sesuai kesepakatan anggaran Anda."),
             ("Ekspektasi Hasil", "DOJO menjalankan praktik terbaik di bidang website, SEO, dan periklanan digital secara transparan tanpa memberikan jaminan peringkat tertentu pada mesin pencari."),
         ],
+        seo_title="Terms & Conditions — Syarat Layanan",
     )
     write_page("kebijakan-privasi/index.html", privacy)
     urls.append(("/kebijakan-privasi/", today))

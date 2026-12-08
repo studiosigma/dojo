@@ -529,18 +529,38 @@ def build_article_page(art: dict) -> str:
     {render_final_cta()}
     """
 
+    article_url = f"{SITE_URL}/insight/{art['slug']}/"
+    og_image = f"{SITE_URL}/assets/img/og-image.png"
     article_schema = {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": art["title"],
         "description": art["meta_desc"],
+        "url": article_url,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": article_url},
+        "image": [og_image],
         "datePublished": art["date"],
-        "author": {"@type": "Organization", "name": "DOJO"},
-        "publisher": {"@type": "Organization", "name": "DOJO", "url": SITE_URL},
+        "dateModified": art["date"],
+        "inLanguage": "id-ID",
+        "author": {"@type": "Organization", "name": "DOJO", "url": SITE_URL},
+        "publisher": {
+            "@type": "Organization",
+            "name": "DOJO",
+            "url": SITE_URL,
+            "logo": {"@type": "ImageObject", "url": og_image},
+        },
     }
 
+    base_title = art["title"]
+    if len(f"{base_title} | Insight DOJO") <= 65:
+        page_title = f"{base_title} | Insight DOJO"
+    elif len(f"{base_title} | DOJO") <= 65:
+        page_title = f"{base_title} | DOJO"
+    else:
+        page_title = base_title
+
     return render_page(
-        title=f"{art['title']} | Insight DOJO",
+        title=page_title,
         description=art["meta_desc"],
         path=f"/insight/{art['slug']}/",
         body_html=body_html,
@@ -550,7 +570,13 @@ def build_article_page(art: dict) -> str:
     )
 
 
-def build_legal_page(title: str, slug: str, intro: str, sections: list[tuple[str, str]]) -> str:
+def build_legal_page(
+    title: str,
+    slug: str,
+    intro: str,
+    sections: list[tuple[str, str]],
+    seo_title: str | None = None,
+) -> str:
     crumbs = [("Beranda", "/"), (title, f"/{slug}/")]
     body_blocks = "\n".join(f"<h2>{html.escape(h)}</h2><p>{html.escape(p)}</p>" for h, p in sections)
 
@@ -570,7 +596,7 @@ def build_legal_page(title: str, slug: str, intro: str, sections: list[tuple[str
     """
 
     return render_page(
-        title=f"{title} | DOJO",
+        title=f"{seo_title or title} | DOJO",
         description=intro,
         path=f"/{slug}/",
         body_html=body_html,
