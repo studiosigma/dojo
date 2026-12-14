@@ -11,6 +11,7 @@ from src.templates import (
     render_journey_finder,
     render_final_cta,
     render_breadcrumbs,
+    render_project_card,
     breadcrumb_schema,
     faq_schema,
 )
@@ -170,7 +171,7 @@ def build_pricing_page() -> str:
     </section>
 
     {render_faq(HOME_FAQS[:4], heading="Pertanyaan Seputar Harga")}
-    {render_final_cta(secondary_href="/#layanan", secondary_label="Lihat Layanan")}
+    {render_final_cta(secondary_href="/#layanan", secondary_label="Lihat Layanan", subtle=True)}
     """
 
     return render_page(
@@ -232,7 +233,7 @@ def build_about_page() -> str:
       </div>
     </section>
 
-    {render_final_cta()}
+    {render_final_cta(subtle=True)}
     """
 
     return render_page(
@@ -248,33 +249,7 @@ def build_about_page() -> str:
 def build_portfolio_page() -> str:
     crumbs = [("Beranda", "/"), ("Portfolio", "/portfolio/")]
 
-    cards = []
-    for p in SELECTED_PROJECTS:
-        cards.append(
-            f"""
-            <article class="card">
-              <div class="project-meta">
-                <span class="project-tag">{html.escape(p['industry'])}</span>
-                <span class="text-xs text-secondary">{html.escape(p['scope'])}</span>
-              </div>
-              <h2 class="h3">{html.escape(p['project'])}</h2>
-              <div class="project-rows">
-                <div>
-                  <div class="project-row-label">Challenge</div>
-                  <p class="project-row-val">{html.escape(p['challenge'])}</p>
-                </div>
-                <div>
-                  <div class="project-row-label">Solution</div>
-                  <p class="project-row-val">{html.escape(p['solution'])}</p>
-                </div>
-                <div class="project-row-result">
-                  <div class="project-row-label">Result</div>
-                  <p class="project-row-val">{html.escape(p['result'])}</p>
-                </div>
-              </div>
-            </article>
-            """
-        )
+    cards = [render_project_card(p, heading_tag="h2") for p in SELECTED_PROJECTS]
 
     body_html = f"""
     <section class="section section-hero">
@@ -526,7 +501,7 @@ def build_article_page(art: dict) -> str:
       </div>
     </section>
 
-    {render_final_cta()}
+    {render_final_cta(subtle=True)}
     """
 
     article_url = f"{SITE_URL}/insight/{art['slug']}/"

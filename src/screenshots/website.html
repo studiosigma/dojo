@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.win { left: 34px; top: 36px; width: 760px; height: 560px; }
+.site-nav { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; border-bottom: 1px solid #efefef; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; color: #3b2a1a; }
+.brand i { width: 20px; height: 20px; border-radius: 5px; background: #b5793f; display: block; position: relative; }
+.brand i::after { content: ""; position: absolute; inset: 5px; border: 2px solid #fff; border-radius: 2px; }
+.links { display: flex; gap: 22px; font-size: 12px; color: #4a4a4a; font-weight: 500; }
+.nav-cta { font-size: 11.5px; padding: 7px 12px; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; padding: 34px 30px 26px; align-items: center; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 600; color: #8a5a2b; background: #f6eee4; padding: 4px 9px; border-radius: 20px; margin-bottom: 14px; }
+h1 { font-size: 30px; line-height: 1.12; letter-spacing: -0.025em; color: #2a1d12; font-weight: 800; }
+.sub { font-size: 13px; line-height: 1.6; color: #5b5b5b; margin-top: 12px; }
+.ctas { display: flex; gap: 10px; margin-top: 20px; }
+.ctas .btn-wa, .ctas .btn-ghost { font-size: 12px; padding: 10px 15px; }
+.notes { display: flex; gap: 16px; margin-top: 18px; font-size: 11px; color: #6b6b6b; }
+.notes span::before { content: "✓"; color: #1fa855; font-weight: 700; margin-right: 5px; }
+.hero-photo { height: 262px; border-radius: 12px; background-image: url("photos/packaging.jpg"); background-position: center 60%; }
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 30px; }
+.cat { border: 1px solid #ececec; border-radius: 10px; padding: 12px; display: flex; gap: 10px; align-items: center; }
+.cat .thumb { width: 38px; height: 38px; border-radius: 7px; background-image: url("photos/packaging.jpg"); flex-shrink: 0; }
+.cat:nth-child(2) .thumb { background-position: 20% 70%; }
+.cat:nth-child(3) .thumb { background-position: 80% 40%; }
+.cat:nth-child(4) .thumb { background-position: 50% 90%; }
+.cat b { font-size: 11.5px; display: block; color: #222; }
+.cat small { font-size: 10px; color: #8a8a8a; }
+
+.phone { left: 690px; top: 120px; }
+.m-nav { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid #f0f0f0; }
+.m-nav .brand { font-size: 12px; }
+.m-nav .brand i { width: 16px; height: 16px; }
+.m-nav .brand i::after { inset: 4px; border-width: 1.6px; }
+.burger { width: 16px; height: 10px; border-top: 2px solid #333; border-bottom: 2px solid #333; position: relative; }
+.burger::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; border-top: 2px solid #333; }
+.m-body { padding: 16px 14px; }
+.m-body .tag { font-size: 9px; margin-bottom: 10px; }
+.m-body h2 { font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; color: #2a1d12; font-weight: 800; }
+.m-body p { font-size: 10.5px; line-height: 1.55; color: #5b5b5b; margin-top: 8px; }
+.m-photo { height: 132px; border-radius: 10px; margin-top: 14px; background-image: url("photos/packaging.jpg"); background-position: center 55%; }
+.m-body .btn-wa { width: 100%; justify-content: center; font-size: 11px; padding: 10px; margin-top: 14px; }
+.m-body .btn-ghost { width: 100%; justify-content: center; font-size: 11px; padding: 9px; margin-top: 8px; }
+</style></head>
+<body>
+  <div class="win">
+    <div class="win-top">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="nav-arrows">‹ ›</div>
+      <div class="url"><span class="lock"></span>sinarkemas.id</div>
+    </div>
+    <div class="site-nav">
+      <div class="brand"><i></i>Sinar Kemas</div>
+      <div class="links"><span>Produk</span><span>Custom Order</span><span>Cara Pesan</span><span>Kontak</span></div>
+      <span class="btn-wa nav-cta"><span class="wa-ico"></span>Minta Penawaran</span>
+    </div>
+    <div class="hero">
+      <div>
+        <span class="tag">Produsen kemasan · Bandung</span>
+        <h1>Kemasan custom untuk produk UMKM, mulai 100 pcs.</h1>
+        <p class="sub">Box mailer, box kraft, dan paper bag dengan ukuran dan desain sesuai produk Anda. Kirim kebutuhan, kami bantu hitung estimasi harganya.</p>
+        <div class="ctas">
+          <span class="btn-wa"><span class="wa-ico"></span>Chat WhatsApp</span>
+          <span class="btn-ghost">Lihat Katalog</span>
+        </div>
+        <div class="notes"><span>Bantuan desain</span><span>Kirim ke seluruh Indonesia</span></div>
+      </div>
+      <div class="hero-photo photo"></div>
+    </div>
+    <div class="cats">
+      <div class="cat"><div class="thumb photo"></div><div><b>Box Mailer</b><small>Untuk online shop</small></div></div>
+      <div class="cat"><div class="thumb photo"></div><div><b>Box Kraft</b><small>Food &amp; hampers</small></div></div>
+      <div class="cat"><div class="thumb photo"></div><div><b>Paper Bag</b><small>Retail &amp; event</small></div></div>
+      <div class="cat"><div class="thumb photo"></div><div><b>Sticker Label</b><small>Branding produk</small></div></div>
+    </div>
+  </div>
+
+  <div class="phone"><div class="phone-screen">
+    <div class="phone-status"><span>09.41</span><span class="notch"></span><span class="icons"><s></s><b></b></span></div>
+    <div class="m-nav"><div class="brand"><i></i>Sinar Kemas</div><div class="burger"></div></div>
+    <div class="m-body">
+      <span class="tag">Produsen kemasan · Bandung</span>
+      <h2>Kemasan custom untuk produk UMKM.</h2>
+      <p>Box mailer, box kraft, dan paper bag sesuai ukuran produk Anda.</p>
+      <div class="m-photo photo"></div>
+      <span class="btn-wa"><span class="wa-ico"></span>Chat WhatsApp</span>
+      <span class="btn-ghost">Lihat Katalog</span>
+    </div>
+  </div></div>
+</body></html>

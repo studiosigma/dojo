@@ -6,14 +6,16 @@
   const navToggle = document.querySelector('[data-nav-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
 
-  if (navToggle && mobileMenu) {
-    function closeMobileMenu() {
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
+  function closeMobileMenu() {
+    if (!mobileMenu || !navToggle) return;
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
 
+  if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', () => {
+      if (typeof closeContactDrawer === 'function') closeContactDrawer();
       const isOpen = mobileMenu.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -22,14 +24,81 @@
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMobileMenu);
     });
+  }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-        closeMobileMenu();
-        navToggle.focus();
-      }
+  // Right Quick-Contact Slide Drawer (Desktop & Mobile)
+  const drawerOpenBtns = document.querySelectorAll('[data-drawer-open]');
+  const contactDrawer = document.querySelector('[data-contact-drawer]');
+  const drawerBackdrop = document.querySelector('[data-drawer-backdrop]');
+  const drawerCloseBtn = document.querySelector('[data-drawer-close]');
+  let lastDrawerTrigger = null;
+
+  function closeContactDrawer() {
+    if (!contactDrawer) return;
+    contactDrawer.classList.remove('open');
+    contactDrawer.setAttribute('aria-hidden', 'true');
+    if (drawerBackdrop) {
+      drawerBackdrop.classList.remove('open');
+      drawerBackdrop.hidden = true;
+    }
+    drawerOpenBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (!mobileMenu || !mobileMenu.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openContactDrawer(trigger) {
+    if (!contactDrawer) return;
+    closeMobileMenu();
+    lastDrawerTrigger = trigger || null;
+    if (drawerBackdrop) {
+      drawerBackdrop.hidden = false;
+      window.requestAnimationFrame(() => drawerBackdrop.classList.add('open'));
+    }
+    contactDrawer.classList.add('open');
+    contactDrawer.setAttribute('aria-hidden', 'false');
+    drawerOpenBtns.forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    document.body.style.overflow = 'hidden';
+    if (drawerCloseBtn) drawerCloseBtn.focus();
+  }
+
+  if (contactDrawer && drawerOpenBtns.length) {
+    drawerOpenBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (contactDrawer.classList.contains('open')) {
+          closeContactDrawer();
+        } else {
+          openContactDrawer(btn);
+        }
+      });
+    });
+
+    if (drawerCloseBtn) {
+      drawerCloseBtn.addEventListener('click', () => {
+        closeContactDrawer();
+        if (lastDrawerTrigger) lastDrawerTrigger.focus();
+      });
+    }
+
+    if (drawerBackdrop) {
+      drawerBackdrop.addEventListener('click', closeContactDrawer);
+    }
+
+    contactDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeContactDrawer);
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (contactDrawer && contactDrawer.classList.contains('open')) {
+      closeContactDrawer();
+      if (lastDrawerTrigger) lastDrawerTrigger.focus();
+    } else if (mobileMenu && mobileMenu.classList.contains('open')) {
+      closeMobileMenu();
+      if (navToggle) navToggle.focus();
+    }
+  });
 
   // Smart Mobile Sticky CTA: show after scrolling past hero, hide near final CTA
   const stickyCta = document.querySelector('.mobile-sticky-cta');
@@ -102,7 +171,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '120px 0px -10px 0px' }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {

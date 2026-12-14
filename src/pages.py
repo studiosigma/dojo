@@ -11,6 +11,8 @@ from src.templates import (
     render_journey_finder,
     render_final_cta,
     render_breadcrumbs,
+    render_screenshot,
+    render_project_card,
     breadcrumb_schema,
     faq_schema,
 )
@@ -35,83 +37,34 @@ def _related_articles_for_service(slug: str) -> list[dict]:
     return matched[:3]
 
 
-SERVICE_PREVIEWS = {
-    "website": """
-      <div class="svc-browser" aria-hidden="true">
-        <div class="svc-browser-bar">
-          <span>bisnisanda.com</span>
-          <span>HTTPS · Mobile-Ready</span>
-        </div>
-        <div class="svc-browser-body">
-          <div class="svc-browser-headline">Solusi Jasa Profesional untuk Bisnis Anda</div>
-          <p class="svc-browser-copy">Struktur halaman dirancang jelas agar calon pelanggan langsung memahami penawaran dan menghubungi tim Anda.</p>
-          <div class="svc-browser-actions">
-            <span class="svc-chip-btn">Konsultasi WhatsApp →</span>
-            <span class="svc-chip-btn svc-chip-btn-ghost">Lihat Layanan</span>
-          </div>
-          <div class="svc-wire-grid">
-            <div class="svc-wire-box">Profil Singkat</div>
-            <div class="svc-wire-box">Daftar Layanan</div>
-            <div class="svc-wire-box">FAQ &amp; Kontak</div>
-          </div>
-        </div>
-      </div>
-    """,
-    "seo": """
-      <div aria-hidden="true">
-        <div class="svc-search-bar">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>jasa layanan bisnis terpercaya</span>
-        </div>
-        <div class="svc-serp-card">
-          <div class="svc-serp-url">
-            <span>bisnisanda.com › layanan</span>
-          </div>
-          <div class="svc-serp-title">Jasa Layanan Bisnis Profesional &amp; Terpercaya | Bisnis Anda</div>
-          <p class="svc-serp-desc">Struktur konten, heading, dan SEO teknis yang rapi membantu halaman layanan Anda lebih mudah dipahami Google dan ditemukan calon pelanggan.</p>
-        </div>
-      </div>
-    """,
-    "google-ads": """
-      <div aria-hidden="true">
-        <div class="svc-search-bar">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>butuh jasa spesialis terdekat</span>
-        </div>
-        <div class="svc-serp-card">
-          <div class="svc-serp-url">
-            <span class="svc-serp-ad-tag">Bersponsor</span>
-            <span>bisnisanda.com</span>
-          </div>
-          <div class="svc-serp-title">Layanan Siap Panggil · Konsultasi Cepat via WhatsApp</div>
-          <p class="svc-serp-desc">Tampil tepat saat calon pelanggan aktif mencari solusi Anda di Google Search dengan pelacakan konversi yang jelas.</p>
-          <div class="svc-sitelinks">
-            <span>Estimasi Biaya</span>
-            <span>·</span>
-            <span>Cakupan Area</span>
-            <span>·</span>
-            <span>Chat WhatsApp</span>
-          </div>
-        </div>
-      </div>
-    """,
-    "meta-ads": """
-      <div class="svc-social-card" aria-hidden="true">
-        <div class="svc-social-head">
-          <strong>Bisnis Anda</strong>
-          <span class="text-xs text-secondary">Bersponsor</span>
-        </div>
-        <div class="svc-social-media">
-          <span class="svc-social-kicker">Instagram &amp; Facebook Feed</span>
-          <div class="svc-social-title">Perkenalkan produk &amp; penawaran langsung ke audiens yang tepat.</div>
-        </div>
-        <div class="svc-social-cta">
-          <span>Konsultasi Produk via WhatsApp</span>
-          <span class="svc-chip-btn">Kirim Pesan</span>
-        </div>
-      </div>
-    """,
+SERVICE_SCREENSHOTS = {
+    "website": (
+        "website",
+        "Contoh website profil dan katalog UMKM di tampilan desktop dan ponsel dengan tombol konsultasi WhatsApp",
+    ),
+    "seo": (
+        "seo",
+        "Simulasi halaman hasil pencarian Google organik dan profil bisnis lokal untuk halaman layanan UMKM yang terstruktur",
+    ),
+    "google-ads": (
+        "google-ads",
+        "Contoh iklan pencarian Google Ads di ponsel yang mengarah ke landing page layanan klinik dengan tombol WhatsApp",
+    ),
+    "meta-ads": (
+        "meta-ads",
+        "Alur kampanye Meta Ads dari iklan feed Instagram menuju percakapan WhatsApp bisnis untuk pemesanan katering",
+    ),
 }
+
+
+def render_service_preview(slug: str, *, eager: bool = False) -> str:
+    img_name, alt_text = SERVICE_SCREENSHOTS[slug]
+    return render_screenshot(
+        img_name,
+        alt_text,
+        sizes="(max-width: 860px) 100vw, 536px",
+        eager=eager,
+    )
 
 
 def build_homepage() -> str:
@@ -124,9 +77,12 @@ def build_homepage() -> str:
             <div class="eyebrow eyebrow-accent">DIGITAL OPTIMIZATION JOURNEY</div>
             <h1>Build. Get Found. Grow<span class="word-accent-dot">.</span></h1>
             <p class="hero-sub">Kami membantu UMKM membangun kehadiran digital, ditemukan calon pelanggan, dan tumbuh online.</p>
-            <p class="hero-pillars" aria-label="Empat layanan inti DOJO">
-              Website<span class="sep">·</span>SEO<span class="sep">·</span>Meta Ads<span class="sep">·</span>Google Ads
-            </p>
+            <div class="hero-pills" aria-label="Empat layanan inti DOJO">
+              <a href="/layanan/website/" class="hero-pill">Website</a>
+              <a href="/layanan/seo/" class="hero-pill">SEO</a>
+              <a href="/layanan/google-ads/" class="hero-pill">Google Ads</a>
+              <a href="/layanan/meta-ads/" class="hero-pill">Meta Ads</a>
+            </div>
             <div class="btn-group hero-cta">
               <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-wa-source="hero">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
               <a href="#layanan" class="btn btn-secondary">Lihat Layanan</a>
@@ -250,7 +206,7 @@ def build_homepage() -> str:
         )
 
     intro_html = f"""
-    <section class="section section-subtle">
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <h2>Digital solutions for growing businesses.</h2>
@@ -265,7 +221,7 @@ def build_homepage() -> str:
 
     # 3. Problem Section (Asymmetrical Editorial Split)
     problem_html = """
-    <section class="section">
+    <section class="section section-subtle">
       <div class="container">
         <div class="split-editorial">
           <div class="reveal">
@@ -347,7 +303,7 @@ def build_homepage() -> str:
             for f in svc["features"]
         )
         reverse_cls = " service-row-reverse" if idx % 2 == 1 else ""
-        preview_html = SERVICE_PREVIEWS.get(svc["slug"], "")
+        preview_html = render_service_preview(svc["slug"])
         service_rows.append(
             f"""
             <article class="service-row{reverse_cls} reveal">
@@ -449,33 +405,10 @@ def build_homepage() -> str:
     """
 
     # 7. Selected Projects (Portfolio)
-    project_cards = []
-    for p in SELECTED_PROJECTS:
-        project_cards.append(
-            f"""
-            <article class="card reveal">
-              <div class="project-meta">
-                <span class="project-tag">{html.escape(p['industry'])}</span>
-                <span class="text-xs text-secondary">{html.escape(p['scope'])}</span>
-              </div>
-              <h3 class="card-title">{html.escape(p['project'])}</h3>
-              <div class="project-rows">
-                <div>
-                  <div class="project-row-label">Challenge</div>
-                  <p class="project-row-val">{html.escape(p['challenge'])}</p>
-                </div>
-                <div>
-                  <div class="project-row-label">Solution</div>
-                  <p class="project-row-val">{html.escape(p['solution'])}</p>
-                </div>
-                <div class="project-row-result">
-                  <div class="project-row-label">Result</div>
-                  <p class="project-row-val">{html.escape(p['result'])}</p>
-                </div>
-              </div>
-            </article>
-            """
-        )
+    project_cards = [
+        render_project_card(p, heading_tag="h3", reveal=True)
+        for p in SELECTED_PROJECTS
+    ]
 
     portfolio_html = f"""
     <section class="section section-subtle" id="portfolio">
@@ -564,7 +497,7 @@ def build_homepage() -> str:
 
     # 10. FAQ + Final CTA
     faq_html = render_faq(HOME_FAQS)
-    final_cta_html = render_final_cta()
+    final_cta_html = render_final_cta(subtle=True)
 
     org_schema = {
         "@context": "https://schema.org",
@@ -587,6 +520,7 @@ def build_homepage() -> str:
         title="DOJO — Digital Marketing untuk UMKM | Website, SEO & Ads",
         description="DOJO membantu UMKM mengembangkan bisnis melalui website profesional, SEO, Google Ads, dan Meta Ads. Mulai perjalanan digital bisnis Anda bersama DOJO.",
         path="/",
+        active_nav="beranda",
         body_html=(
             hero_html
             + intro_html
@@ -644,7 +578,7 @@ def build_service_page(svc: dict) -> str:
         for art in related_articles
     )
 
-    preview_html = SERVICE_PREVIEWS.get(svc["slug"], "")
+    preview_html = render_service_preview(svc["slug"], eager=True)
     body_html = f"""
     <section class="section section-hero">
       <div class="container">

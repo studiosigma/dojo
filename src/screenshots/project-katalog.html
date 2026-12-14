@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.win { left: 40px; top: 40px; width: 880px; height: 600px; border-radius: 10px 10px 0 0; }
+.site-nav { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #efefef; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #3b2a1a; }
+.brand i { width: 22px; height: 22px; border-radius: 5px; background: #b5793f; display: block; position: relative; }
+.brand i::after { content: ""; position: absolute; inset: 6px; border: 2px solid #fff; border-radius: 2px; }
+.links { display: flex; gap: 22px; font-size: 13px; color: #4a4a4a; font-weight: 500; }
+.links .on { color: #8a5a2b; font-weight: 700; }
+.wrap { display: grid; grid-template-columns: 170px 1fr; gap: 26px; padding: 22px 28px; }
+.crumb { font-size: 11.5px; color: #8a8a8a; margin-bottom: 6px; }
+h1 { font-size: 22px; letter-spacing: -0.02em; color: #2a1d12; font-weight: 800; }
+.side h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #8a8a8a; margin: 18px 0 8px; }
+.side label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #333; padding: 5px 0; }
+.side label i { width: 14px; height: 14px; border: 1.5px solid #c9c9c9; border-radius: 3px; display: block; }
+.side label.on i { background: #b5793f; border-color: #b5793f; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.card { border: 1px solid #ececec; border-radius: 10px; overflow: hidden; }
+.card .img { height: 116px; background-image: url("photos/packaging.jpg"); }
+.card:nth-child(2) .img { background-position: 85% 70%; }
+.card:nth-child(3) .img { background-position: 15% 40%; }
+.card:nth-child(4) .img { background-position: 60% 85%; }
+.card:nth-child(5) .img { background-position: 90% 30%; }
+.card:nth-child(6) .img { background-position: 35% 75%; }
+.card .b { padding: 10px 12px 12px; }
+.card b { font-size: 13px; color: #222; display: block; }
+.card small { font-size: 11px; color: #7a7a7a; display: block; margin-top: 3px; }
+.card .btn-wa { font-size: 11px; padding: 7px 10px; margin-top: 10px; }
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.sort { font-size: 12px; color: #555; border: 1px solid #e2e2e2; border-radius: 7px; padding: 7px 10px; }
+</style></head>
+<body>
+  <div class="win">
+    <div class="win-top">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="nav-arrows">‹ ›</div>
+      <div class="url"><span class="lock"></span>sinarkemas.id<span class="path">/katalog</span></div>
+    </div>
+    <div class="site-nav">
+      <div class="brand"><i></i>Sinar Kemas</div>
+      <div class="links"><span class="on">Katalog</span><span>Custom Order</span><span>Cara Pesan</span><span>Kontak</span></div>
+    </div>
+    <div class="wrap">
+      <div class="side">
+        <h4>Kategori</h4>
+        <label class="on"><i></i>Box Mailer</label>
+        <label class="on"><i></i>Box Kraft</label>
+        <label><i></i>Paper Bag</label>
+        <label><i></i>Sticker Label</label>
+        <h4>Bahan</h4>
+        <label><i></i>Corrugated E-flute</label>
+        <label><i></i>Duplex 310 gsm</label>
+        <label><i></i>Kraft Liner</label>
+      </div>
+      <div>
+        <div class="head-row">
+          <div><div class="crumb">Beranda / Katalog</div><h1>Box Mailer &amp; Box Kraft</h1></div>
+          <span class="sort">Urutkan: Populer ▾</span>
+        </div>
+        <div class="grid">
+          <div class="card"><div class="img photo"></div><div class="b"><b>Mailer Box E-flute</b><small>Ukuran custom · min. 100 pcs</small><span class="btn-wa"><span class="wa-ico"></span>Minta Harga</span></div></div>
+          <div class="card"><div class="img photo"></div><div class="b"><b>Box Kraft Food Grade</b><small>Untuk makanan &amp; hampers</small><span class="btn-wa"><span class="wa-ico"></span>Minta Harga</span></div></div>
+          <div class="card"><div class="img photo"></div><div class="b"><b>Box Kardus Polos</b><small>Pengiriman &amp; gudang</small><span class="btn-wa"><span class="wa-ico"></span>Minta Harga</span></div></div>
+          <div class="card"><div class="img photo"></div><div class="b"><b>Box Tutup Lepas</b><small>Rigid look · duplex</small></div></div>
+          <div class="card"><div class="img photo"></div><div class="b"><b>Mailer Box Putih</b><small>Cetak 1–4 warna</small></div></div>
+          <div class="card"><div class="img photo"></div><div class="b"><b>Box Kraft Window</b><small>Dengan jendela mika</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body></html>

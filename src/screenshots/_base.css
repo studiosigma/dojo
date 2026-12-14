@@ -1,0 +1,103 @@
+/* Shared styles for DOJO illustrative screenshots (rendered via headless Chromium). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 960px; height: 640px; overflow: hidden; }
+body {
+  font-family: "Inter", "Liberation Sans", Arial, sans-serif;
+  color: #1c1c1c;
+  background: linear-gradient(160deg, #eef0f2 0%, #e3e6ea 100%);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+
+/* ---------- Desktop browser window ---------- */
+.win {
+  position: absolute;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 18px 50px -12px rgba(17,24,39,0.28), 0 0 0 1px rgba(17,24,39,0.08);
+}
+.win-top {
+  height: 38px;
+  background: #f1f2f4;
+  border-bottom: 1px solid #e2e4e8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+}
+.dots { display: flex; gap: 7px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #d9dbdf; display: block; }
+.dots i:nth-child(1) { background: #ec6a5e; }
+.dots i:nth-child(2) { background: #f4bf4f; }
+.dots i:nth-child(3) { background: #61c554; }
+.nav-arrows { display: flex; gap: 10px; color: #9aa0a6; font-size: 13px; }
+.url {
+  flex: 1;
+  height: 24px;
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: #3c4043;
+  max-width: 460px;
+}
+.url .lock { width: 9px; height: 10px; border: 1.6px solid #5f6368; border-radius: 2px; position: relative; top: 1px; }
+.url .lock::before { content: ""; position: absolute; left: 0.5px; top: -5px; width: 5px; height: 4px; border: 1.6px solid #5f6368; border-bottom: 0; border-radius: 4px 4px 0 0; }
+.url .path { color: #80868b; }
+
+/* ---------- Phone ---------- */
+.phone {
+  position: absolute;
+  width: 238px;
+  height: 488px;
+  background: #121212;
+  border-radius: 34px;
+  padding: 9px;
+  box-shadow: 0 24px 50px -14px rgba(17,24,39,0.45), 0 0 0 1px rgba(0,0,0,0.25);
+}
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+}
+.phone-status {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 22px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #111;
+}
+.phone-status .notch { width: 70px; height: 18px; background: #121212; border-radius: 12px; }
+.phone-status .icons { display: flex; gap: 4px; align-items: center; }
+.phone-status .icons b { display: block; width: 14px; height: 7px; border: 1.3px solid #111; border-radius: 2px; position: relative; }
+.phone-status .icons b::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; background: #111; border-radius: 1px; }
+.phone-status .icons s { display: block; width: 10px; height: 7px; background: linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 6px, transparent 6px 8px, #111 8px 10px); }
+
+/* ---------- Common site atoms ---------- */
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1fa855; color: #fff; font-weight: 600;
+  border-radius: 7px;
+}
+.btn-ghost {
+  display: inline-flex; align-items: center;
+  border: 1px solid #d5d8dc; color: #1c1c1c; font-weight: 600;
+  border-radius: 7px; background: #fff;
+}
+.wa-ico { width: 12px; height: 12px; border-radius: 50%; border: 1.8px solid #fff; position: relative; }
+.wa-ico::after { content: ""; position: absolute; left: -2px; bottom: -2px; width: 4px; height: 4px; background: #fff; transform: rotate(45deg); }
+.photo { background: #d8cfc2 center / cover no-repeat; }

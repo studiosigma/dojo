@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://dojo.site/">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <meta name="theme-color" content="#213759">
+  <meta name="theme-color" content="#0D1A2D">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -131,26 +131,31 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="/" class="logo" aria-label="DOJO Home">
-        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
+        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
       </a>
 
       <nav class="nav-links" aria-label="Navigasi utama">
-        <div class="nav-item-dropdown">
+        <a href="/" class="nav-link active">Beranda</a>
+          <div class="nav-item-dropdown">
             <a href="/#layanan" class="nav-link">Layanan <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
             <div class="nav-dropdown" role="menu" aria-label="Layanan DOJO">
               <a href="/layanan/website/" class="nav-dropdown-link">
+              <div class="nav-dropdown-code">01</div>
               <div class="nav-dropdown-title">Website</div>
               <div class="nav-dropdown-sub">Bangun fondasi digital bisnis</div>
             </a>
             <a href="/layanan/seo/" class="nav-dropdown-link">
+              <div class="nav-dropdown-code">02</div>
               <div class="nav-dropdown-title">SEO</div>
               <div class="nav-dropdown-sub">Muncul organik di Google</div>
             </a>
             <a href="/layanan/google-ads/" class="nav-dropdown-link">
+              <div class="nav-dropdown-code">03</div>
               <div class="nav-dropdown-title">Google Ads</div>
               <div class="nav-dropdown-sub">Tangkap calon pembeli aktif</div>
             </a>
             <a href="/layanan/meta-ads/" class="nav-dropdown-link">
+              <div class="nav-dropdown-code">04</div>
               <div class="nav-dropdown-title">Meta Ads</div>
               <div class="nav-dropdown-sub">Jangkau audiens IG & FB</div>
             </a>
@@ -163,7 +168,10 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-wa-source="navbar">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta btn-sm" data-wa-source="navbar">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <button class="nav-drawer-btn" type="button" aria-label="Buka info &amp; kontak cepat DOJO" aria-expanded="false" aria-controls="dojo-contact-drawer" data-drawer-open>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+        </button>
         <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-nav-toggle>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -171,7 +179,54 @@
     </div>
   </header>
 
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside id="dojo-contact-drawer" class="contact-drawer" aria-label="Info dan kontak cepat DOJO" aria-hidden="true" data-contact-drawer>
+    <div class="drawer-watermark" aria-hidden="true">DOJO</div>
+    <div class="drawer-head">
+      <a href="/" class="logo" aria-label="DOJO Home">
+        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
+      </a>
+      <button type="button" class="drawer-close" aria-label="Tutup panel kontak" data-drawer-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-eyebrow">Digital Optimization Journey</div>
+      <p class="drawer-mission">Kami membantu UMKM Indonesia membangun fondasi website, ditemukan organik di Google, dan menjalankan iklan yang terukur.</p>
+
+      <div class="drawer-contact-block">
+        <span class="drawer-label">Konsultasi WhatsApp</span>
+        <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="drawer-wa-num" data-wa-source="drawer">+62 878-9225-1216</a>
+        <span class="drawer-note">Senin – Sabtu · 09.00 – 17.00 WIB</span>
+      </div>
+
+      <div class="drawer-contact-block">
+        <span class="drawer-label">Cakupan Layanan</span>
+        <div class="drawer-scope">Website · SEO · Google Ads · Meta Ads</div>
+        <span class="drawer-note">Fokus UMKM di seluruh Indonesia</span>
+      </div>
+
+      <div class="drawer-cta-wrap">
+        <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="drawer-cta">Mulai Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <span class="drawer-label" style="margin-bottom:10px;">Jelajahi Cepat</span>
+      <div class="drawer-pills">
+        <a href="/layanan/website/" class="drawer-pill">Website</a>
+        <a href="/layanan/seo/" class="drawer-pill">SEO</a>
+        <a href="/layanan/google-ads/" class="drawer-pill">Google Ads</a>
+        <a href="/layanan/meta-ads/" class="drawer-pill">Meta Ads</a>
+        <a href="/harga/" class="drawer-pill">Harga</a>
+        <a href="/kontak/" class="drawer-pill">Kontak</a>
+      </div>
+    </div>
+  </aside>
+
   <div class="mobile-menu" data-mobile-menu>
+    <a href="/" class="mobile-nav-link">Beranda <span>→</span></a>
     <a href="/#layanan" class="mobile-nav-link">Layanan <span>→</span></a>
     <div class="mobile-sublinks" aria-label="Pilihan layanan">
       <a href="/layanan/website/" class="mobile-sublink">Website →</a>
@@ -185,7 +240,7 @@
     <a href="/tentang/" class="mobile-nav-link">Tentang <span>→</span></a>
     <a href="/kontak/" class="mobile-nav-link">Kontak <span>→</span></a>
     <div style="margin-top:20px;">
-      <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
+      <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
     </div>
   </div>
 
@@ -198,9 +253,12 @@
             <div class="eyebrow eyebrow-accent">DIGITAL OPTIMIZATION JOURNEY</div>
             <h1>Build. Get Found. Grow<span class="word-accent-dot">.</span></h1>
             <p class="hero-sub">Kami membantu UMKM membangun kehadiran digital, ditemukan calon pelanggan, dan tumbuh online.</p>
-            <p class="hero-pillars" aria-label="Empat layanan inti DOJO">
-              Website<span class="sep">·</span>SEO<span class="sep">·</span>Meta Ads<span class="sep">·</span>Google Ads
-            </p>
+            <div class="hero-pills" aria-label="Empat layanan inti DOJO">
+              <a href="/layanan/website/" class="hero-pill">Website</a>
+              <a href="/layanan/seo/" class="hero-pill">SEO</a>
+              <a href="/layanan/google-ads/" class="hero-pill">Google Ads</a>
+              <a href="/layanan/meta-ads/" class="hero-pill">Meta Ads</a>
+            </div>
             <div class="btn-group hero-cta">
               <a href="https://wa.me/6287892251216?text=Halo%20DOJO%2C%20saya%20ingin%20konsultasi%20mengenai%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-wa-source="hero">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
               <a href="#layanan" class="btn btn-secondary">Lihat Layanan</a>
@@ -302,7 +360,7 @@
       </div>
     </section>
     
-    <section class="section section-subtle">
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <h2>Digital solutions for growing businesses.</h2>
@@ -346,7 +404,7 @@
       </div>
     </section>
     
-    <section class="section">
+    <section class="section section-subtle">
       <div class="container">
         <div class="split-editorial">
           <div class="reveal">
@@ -477,27 +535,7 @@
                 </div>
               </div>
               <div class="service-visual">
-                
-      <div class="svc-browser" aria-hidden="true">
-        <div class="svc-browser-bar">
-          <span>bisnisanda.com</span>
-          <span>HTTPS · Mobile-Ready</span>
-        </div>
-        <div class="svc-browser-body">
-          <div class="svc-browser-headline">Solusi Jasa Profesional untuk Bisnis Anda</div>
-          <p class="svc-browser-copy">Struktur halaman dirancang jelas agar calon pelanggan langsung memahami penawaran dan menghubungi tim Anda.</p>
-          <div class="svc-browser-actions">
-            <span class="svc-chip-btn">Konsultasi WhatsApp →</span>
-            <span class="svc-chip-btn svc-chip-btn-ghost">Lihat Layanan</span>
-          </div>
-          <div class="svc-wire-grid">
-            <div class="svc-wire-box">Profil Singkat</div>
-            <div class="svc-wire-box">Daftar Layanan</div>
-            <div class="svc-wire-box">FAQ &amp; Kontak</div>
-          </div>
-        </div>
-      </div>
-    
+                <picture><source type="image/webp" srcset="/assets/img/screens/website-720.webp 720w, /assets/img/screens/website-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 536px"><img src="/assets/img/screens/website-1200.jpg" srcset="/assets/img/screens/website-720.jpg 720w, /assets/img/screens/website-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 536px" alt="Contoh website profil dan katalog UMKM di tampilan desktop dan ponsel dengan tombol konsultasi WhatsApp" width="1200" height="800" loading="lazy" decoding="async"></picture>
               </div>
             </article>
             
@@ -523,21 +561,7 @@
                 </div>
               </div>
               <div class="service-visual">
-                
-      <div aria-hidden="true">
-        <div class="svc-search-bar">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>jasa layanan bisnis terpercaya</span>
-        </div>
-        <div class="svc-serp-card">
-          <div class="svc-serp-url">
-            <span>bisnisanda.com › layanan</span>
-          </div>
-          <div class="svc-serp-title">Jasa Layanan Bisnis Profesional &amp; Terpercaya | Bisnis Anda</div>
-          <p class="svc-serp-desc">Struktur konten, heading, dan SEO teknis yang rapi membantu halaman layanan Anda lebih mudah dipahami Google dan ditemukan calon pelanggan.</p>
-        </div>
-      </div>
-    
+                <picture><source type="image/webp" srcset="/assets/img/screens/seo-720.webp 720w, /assets/img/screens/seo-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 536px"><img src="/assets/img/screens/seo-1200.jpg" srcset="/assets/img/screens/seo-720.jpg 720w, /assets/img/screens/seo-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 536px" alt="Simulasi halaman hasil pencarian Google organik dan profil bisnis lokal untuk halaman layanan UMKM yang terstruktur" width="1200" height="800" loading="lazy" decoding="async"></picture>
               </div>
             </article>
             
@@ -563,29 +587,7 @@
                 </div>
               </div>
               <div class="service-visual">
-                
-      <div aria-hidden="true">
-        <div class="svc-search-bar">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>butuh jasa spesialis terdekat</span>
-        </div>
-        <div class="svc-serp-card">
-          <div class="svc-serp-url">
-            <span class="svc-serp-ad-tag">Bersponsor</span>
-            <span>bisnisanda.com</span>
-          </div>
-          <div class="svc-serp-title">Layanan Siap Panggil · Konsultasi Cepat via WhatsApp</div>
-          <p class="svc-serp-desc">Tampil tepat saat calon pelanggan aktif mencari solusi Anda di Google Search dengan pelacakan konversi yang jelas.</p>
-          <div class="svc-sitelinks">
-            <span>Estimasi Biaya</span>
-            <span>·</span>
-            <span>Cakupan Area</span>
-            <span>·</span>
-            <span>Chat WhatsApp</span>
-          </div>
-        </div>
-      </div>
-    
+                <picture><source type="image/webp" srcset="/assets/img/screens/google-ads-720.webp 720w, /assets/img/screens/google-ads-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 536px"><img src="/assets/img/screens/google-ads-1200.jpg" srcset="/assets/img/screens/google-ads-720.jpg 720w, /assets/img/screens/google-ads-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 536px" alt="Contoh iklan pencarian Google Ads di ponsel yang mengarah ke landing page layanan klinik dengan tombol WhatsApp" width="1200" height="800" loading="lazy" decoding="async"></picture>
               </div>
             </article>
             
@@ -611,22 +613,7 @@
                 </div>
               </div>
               <div class="service-visual">
-                
-      <div class="svc-social-card" aria-hidden="true">
-        <div class="svc-social-head">
-          <strong>Bisnis Anda</strong>
-          <span class="text-xs text-secondary">Bersponsor</span>
-        </div>
-        <div class="svc-social-media">
-          <span class="svc-social-kicker">Instagram &amp; Facebook Feed</span>
-          <div class="svc-social-title">Perkenalkan produk &amp; penawaran langsung ke audiens yang tepat.</div>
-        </div>
-        <div class="svc-social-cta">
-          <span>Konsultasi Produk via WhatsApp</span>
-          <span class="svc-chip-btn">Kirim Pesan</span>
-        </div>
-      </div>
-    
+                <picture><source type="image/webp" srcset="/assets/img/screens/meta-ads-720.webp 720w, /assets/img/screens/meta-ads-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 536px"><img src="/assets/img/screens/meta-ads-1200.jpg" srcset="/assets/img/screens/meta-ads-720.jpg 720w, /assets/img/screens/meta-ads-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 536px" alt="Alur kampanye Meta Ads dari iklan feed Instagram menuju percakapan WhatsApp bisnis untuk pemesanan katering" width="1200" height="800" loading="lazy" decoding="async"></picture>
               </div>
             </article>
             
@@ -703,68 +690,77 @@
         </div>
         <div class="grid-3">
           
-            <article class="card reveal">
-              <div class="project-meta">
-                <span class="project-tag">Manufaktur Kemasan UMKM</span>
-                <span class="text-xs text-secondary">Website · SEO Foundation</span>
-              </div>
-              <h3 class="card-title">Katalog &amp; Landing Page Konversi B2B</h3>
-              <div class="project-rows">
-                <div>
-                  <div class="project-row-label">Challenge</div>
-                  <p class="project-row-val">Calon pembeli grosir kesulitan melihat spesifikasi produk dan harus bertanya berulang kali lewat chat tanpa informasi awal yang rapi.</p>
+            <article class="card card-project reveal">
+              <div class="project-thumb"><picture><source type="image/webp" srcset="/assets/img/screens/project-katalog-720.webp 720w, /assets/img/screens/project-katalog-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"><img src="/assets/img/screens/project-katalog-1200.jpg" srcset="/assets/img/screens/project-katalog-720.jpg 720w, /assets/img/screens/project-katalog-1200.jpg 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" alt="Tampilan halaman katalog box kemasan custom B2B untuk manufaktur UMKM dengan tombol minta harga via WhatsApp" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+              <div class="project-card-body">
+                <div class="project-meta">
+                  <span class="project-tag">Manufaktur Kemasan UMKM</span>
+                  <span class="text-xs text-secondary">Website · SEO Foundation</span>
                 </div>
-                <div>
-                  <div class="project-row-label">Solution</div>
-                  <p class="project-row-val">Membangun website katalog ringan dengan struktur kategori produk yang jelas, fondasi SEO lokal, dan tombol permintaan penawaran langsung ke WhatsApp.</p>
-                </div>
-                <div class="project-row-result">
-                  <div class="project-row-label">Result</div>
-                  <p class="project-row-val">Proses informasi produk menjadi terpusat dalam satu tautan profesional yang siap dibagikan ke calon mitra maupun digunakan sebagai halaman tujuan iklan.</p>
-                </div>
-              </div>
-            </article>
-            
-            <article class="card reveal">
-              <div class="project-meta">
-                <span class="project-tag">Klinik Kesehatan &amp; Perawatan</span>
-                <span class="text-xs text-secondary">Website · SEO · Google Ads</span>
-              </div>
-              <h3 class="card-title">Struktur Pencarian Lokal &amp; Optimasi Layanan</h3>
-              <div class="project-rows">
-                <div>
-                  <div class="project-row-label">Challenge</div>
-                  <p class="project-row-val">Pasien di sekitar lokasi lebih sering menemukan kompetitor di Google ketika mencari layanan spesifik.</p>
-                </div>
-                <div>
-                  <div class="project-row-label">Solution</div>
-                  <p class="project-row-val">Merapikan halaman layanan per kategori, mengoptimalkan struktur SEO lokal, dan menyiapkan kampanye Google Search untuk kata kunci berintensitas tinggi.</p>
-                </div>
-                <div class="project-row-result">
-                  <div class="project-row-label">Result</div>
-                  <p class="project-row-val">Calon pasien mendapatkan jalur informasi jadwal, lokasi, dan reservasi WhatsApp yang terstruktur sejak pencarian pertama.</p>
+                <h3 class="card-title">Katalog &amp; Landing Page Konversi B2B</h3>
+                <div class="project-rows">
+                  <div>
+                    <div class="project-row-label">Challenge</div>
+                    <p class="project-row-val">Calon pembeli grosir kesulitan melihat spesifikasi produk dan harus bertanya berulang kali lewat chat tanpa informasi awal yang rapi.</p>
+                  </div>
+                  <div>
+                    <div class="project-row-label">Solution</div>
+                    <p class="project-row-val">Membangun website katalog ringan dengan struktur kategori produk yang jelas, fondasi SEO lokal, dan tombol permintaan penawaran langsung ke WhatsApp.</p>
+                  </div>
+                  <div class="project-row-result">
+                    <div class="project-row-label">Result</div>
+                    <p class="project-row-val">Proses informasi produk menjadi terpusat dalam satu tautan profesional yang siap dibagikan ke calon mitra maupun digunakan sebagai halaman tujuan iklan.</p>
+                  </div>
                 </div>
               </div>
             </article>
             
-            <article class="card reveal">
-              <div class="project-meta">
-                <span class="project-tag">Kuliner &amp; Katering Harian</span>
-                <span class="text-xs text-secondary">Meta Ads · Conversion Tracking</span>
+            <article class="card card-project reveal">
+              <div class="project-thumb"><picture><source type="image/webp" srcset="/assets/img/screens/project-klinik-720.webp 720w, /assets/img/screens/project-klinik-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"><img src="/assets/img/screens/project-klinik-1200.jpg" srcset="/assets/img/screens/project-klinik-720.jpg 720w, /assets/img/screens/project-klinik-1200.jpg 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" alt="Tampilan halaman layanan klinik gigi lokal beserta jadwal dokter dan simulasi reservasi WhatsApp di ponsel" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+              <div class="project-card-body">
+                <div class="project-meta">
+                  <span class="project-tag">Klinik Kesehatan &amp; Perawatan</span>
+                  <span class="text-xs text-secondary">Website · SEO · Google Ads</span>
+                </div>
+                <h3 class="card-title">Struktur Pencarian Lokal &amp; Optimasi Layanan</h3>
+                <div class="project-rows">
+                  <div>
+                    <div class="project-row-label">Challenge</div>
+                    <p class="project-row-val">Pasien di sekitar lokasi lebih sering menemukan kompetitor di Google ketika mencari layanan spesifik.</p>
+                  </div>
+                  <div>
+                    <div class="project-row-label">Solution</div>
+                    <p class="project-row-val">Merapikan halaman layanan per kategori, mengoptimalkan struktur SEO lokal, dan menyiapkan kampanye Google Search untuk kata kunci berintensitas tinggi.</p>
+                  </div>
+                  <div class="project-row-result">
+                    <div class="project-row-label">Result</div>
+                    <p class="project-row-val">Calon pasien mendapatkan jalur informasi jadwal, lokasi, dan reservasi WhatsApp yang terstruktur sejak pencarian pertama.</p>
+                  </div>
+                </div>
               </div>
-              <h3 class="card-title">Landing Page &amp; Pengujian Kampanye Berbayar</h3>
-              <div class="project-rows">
-                <div>
-                  <div class="project-row-label">Challenge</div>
-                  <p class="project-row-val">Promosi sebelumnya hanya mengandalkan posting organik dan boost post tanpa pemisahan audiens atau pengukuran konversi.</p>
+            </article>
+            
+            <article class="card card-project reveal">
+              <div class="project-thumb"><picture><source type="image/webp" srcset="/assets/img/screens/project-katering-720.webp 720w, /assets/img/screens/project-katering-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"><img src="/assets/img/screens/project-katering-1200.jpg" srcset="/assets/img/screens/project-katering-720.jpg 720w, /assets/img/screens/project-katering-1200.jpg 1200w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" alt="Tampilan landing page katering nasi box kantor dengan daftar menu mingguan dan tombol pemesanan WhatsApp" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+              <div class="project-card-body">
+                <div class="project-meta">
+                  <span class="project-tag">Kuliner &amp; Katering Harian</span>
+                  <span class="text-xs text-secondary">Meta Ads · Conversion Tracking</span>
                 </div>
-                <div>
-                  <div class="project-row-label">Solution</div>
-                  <p class="project-row-val">Menyusun struktur kampanye Meta Ads terpisah untuk audiens baru dan retargeting, disertai pengujian variasi pesan penawaran yang mengarah ke WhatsApp.</p>
-                </div>
-                <div class="project-row-result">
-                  <div class="project-row-label">Result</div>
-                  <p class="project-row-val">Pengambilan keputusan materi iklan menjadi lebih terarah karena setiap kampanye diukur berdasarkan respons yang relevan.</p>
+                <h3 class="card-title">Landing Page &amp; Pengujian Kampanye Berbayar</h3>
+                <div class="project-rows">
+                  <div>
+                    <div class="project-row-label">Challenge</div>
+                    <p class="project-row-val">Promosi sebelumnya hanya mengandalkan posting organik dan boost post tanpa pemisahan audiens atau pengukuran konversi.</p>
+                  </div>
+                  <div>
+                    <div class="project-row-label">Solution</div>
+                    <p class="project-row-val">Menyusun struktur kampanye Meta Ads terpisah untuk audiens baru dan retargeting, disertai pengujian variasi pesan penawaran yang mengarah ke WhatsApp.</p>
+                  </div>
+                  <div class="project-row-result">
+                    <div class="project-row-label">Result</div>
+                    <p class="project-row-val">Pengambilan keputusan materi iklan menjadi lebih terarah karena setiap kampanye diukur berdasarkan respons yang relevan.</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -926,7 +922,7 @@
       </div>
     </section>
     
-    <section class="section">
+    <section class="section section-subtle">
       <div class="container">
         <div class="cta-box reveal">
           <div class="eyebrow" style="color:rgba(255,255,255,0.65);margin-bottom:0;">Digital Optimization Journey</div>
@@ -948,7 +944,7 @@
       <div class="footer-grid">
         <div>
           <a href="/" class="logo" aria-label="DOJO Home">
-            <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
+            <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
           </a>
           <p class="footer-brand-desc">
             <strong>Digital Optimization Journey</strong><br>

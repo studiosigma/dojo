@@ -26,7 +26,66 @@ ICONS = {
     "plus": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     "menu": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
     "chevron": '<svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+    "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>',
+    "close": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
 }
+
+
+def render_screenshot(
+    name: str,
+    alt: str,
+    *,
+    sizes: str = "(max-width: 860px) 100vw, 540px",
+    eager: bool = False,
+) -> str:
+    loading = "eager" if eager else "lazy"
+    fetch = ' fetchpriority="high"' if eager else ""
+    esc_alt = html.escape(alt)
+    return (
+        f'<picture>'
+        f'<source type="image/webp" srcset="/assets/img/screens/{name}-720.webp 720w, /assets/img/screens/{name}-1200.webp 1200w" sizes="{sizes}">'
+        f'<img src="/assets/img/screens/{name}-1200.jpg" '
+        f'srcset="/assets/img/screens/{name}-720.jpg 720w, /assets/img/screens/{name}-1200.jpg 1200w" '
+        f'sizes="{sizes}" alt="{esc_alt}" width="1200" height="800" loading="{loading}" decoding="async"{fetch}>'
+        f'</picture>'
+    )
+
+
+def render_project_card(project: dict, *, heading_tag: str = "h3", reveal: bool = False) -> str:
+    reveal_cls = " reveal" if reveal else ""
+    thumb_html = ""
+    if project.get("image"):
+        thumb_html = (
+            f'<div class="project-thumb">'
+            f'{render_screenshot(project["image"], project["image_alt"], sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}'
+            f'</div>'
+        )
+    return f"""
+            <article class="card card-project{reveal_cls}">
+              {thumb_html}
+              <div class="project-card-body">
+                <div class="project-meta">
+                  <span class="project-tag">{html.escape(project['industry'])}</span>
+                  <span class="text-xs text-secondary">{html.escape(project['scope'])}</span>
+                </div>
+                <{heading_tag} class="card-title">{html.escape(project['project'])}</{heading_tag}>
+                <div class="project-rows">
+                  <div>
+                    <div class="project-row-label">Challenge</div>
+                    <p class="project-row-val">{html.escape(project['challenge'])}</p>
+                  </div>
+                  <div>
+                    <div class="project-row-label">Solution</div>
+                    <p class="project-row-val">{html.escape(project['solution'])}</p>
+                  </div>
+                  <div class="project-row-result">
+                    <div class="project-row-label">Result</div>
+                    <p class="project-row-val">{html.escape(project['result'])}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            """
 
 
 def json_ld_script(data: dict | list) -> str:
@@ -152,9 +211,11 @@ def render_final_cta(
     desc: str = "Tidak yakin harus mulai dari Website, SEO, Meta Ads, atau Google Ads? Ceritakan bisnis Anda. Kami bantu menentukan langkah yang paling masuk akal.",
     secondary_href: str = "/#layanan",
     secondary_label: str = "Lihat Layanan",
+    subtle: bool = False,
 ) -> str:
+    sec_cls = "section section-subtle" if subtle else "section"
     return f"""
-    <section class="section">
+    <section class="{sec_cls}">
       <div class="container">
         <div class="cta-box reveal">
           <div class="eyebrow" style="color:rgba(255,255,255,0.65);margin-bottom:0;">Digital Optimization Journey</div>
@@ -200,21 +261,23 @@ def render_page(
     )
 
     service_dropdown_items = [
-        ("website", "Website", "Bangun fondasi digital bisnis"),
-        ("seo", "SEO", "Muncul organik di Google"),
-        ("google-ads", "Google Ads", "Tangkap calon pembeli aktif"),
-        ("meta-ads", "Meta Ads", "Jangkau audiens IG & FB"),
+        ("01", "website", "Website", "Bangun fondasi digital bisnis"),
+        ("02", "seo", "SEO", "Muncul organik di Google"),
+        ("03", "google-ads", "Google Ads", "Tangkap calon pembeli aktif"),
+        ("04", "meta-ads", "Meta Ads", "Jangkau audiens IG & FB"),
     ]
 
     dropdown_html = "\n            ".join(
         f"""<a href="/layanan/{slug}/" class="nav-dropdown-link">
+              <div class="nav-dropdown-code">{num}</div>
               <div class="nav-dropdown-title">{name}</div>
               <div class="nav-dropdown-sub">{desc}</div>
             </a>"""
-        for slug, name, desc in service_dropdown_items
+        for num, slug, name, desc in service_dropdown_items
     )
 
     nav_items = [
+        ("beranda", "Beranda", "/"),
         ("layanan", "Layanan", "/#layanan"),
         ("harga", "Harga", "/harga/"),
         ("portfolio", "Portfolio", "/portfolio/"),
@@ -240,16 +303,17 @@ def render_page(
 
     mobile_sublinks = "\n        ".join(
         f'<a href="/layanan/{slug}/" class="mobile-sublink">{name} →</a>'
-        for slug, name, _ in service_dropdown_items
+        for _, slug, name, _ in service_dropdown_items
     )
 
-    mobile_links_html = f"""<a href="/#layanan" class="mobile-nav-link">Layanan <span>→</span></a>
+    mobile_links_html = f"""<a href="/" class="mobile-nav-link">Beranda <span>→</span></a>
+    <a href="/#layanan" class="mobile-nav-link">Layanan <span>→</span></a>
     <div class="mobile-sublinks" aria-label="Pilihan layanan">
       {mobile_sublinks}
     </div>
     """ + "\n    ".join(
         f'<a href="{href}" class="mobile-nav-link">{label} <span>→</span></a>'
-        for key, label, href in nav_items if key != "layanan"
+        for key, label, href in nav_items if key not in ("beranda", "layanan")
     )
 
     return f"""<!DOCTYPE html>
@@ -262,7 +326,7 @@ def render_page(
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="{robots}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <meta name="theme-color" content="#213759">
+  <meta name="theme-color" content="#0D1A2D">
 
   <!-- Open Graph -->
   <meta property="og:type" content="{og_type}">
@@ -295,7 +359,7 @@ def render_page(
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="/" class="logo" aria-label="DOJO Home">
-        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
+        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
       </a>
 
       <nav class="nav-links" aria-label="Navigasi utama">
@@ -303,7 +367,10 @@ def render_page(
       </nav>
 
       <div class="nav-actions">
-        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-wa-source="navbar">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta btn-sm" data-wa-source="navbar">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <button class="nav-drawer-btn" type="button" aria-label="Buka info &amp; kontak cepat DOJO" aria-expanded="false" aria-controls="dojo-contact-drawer" data-drawer-open>
+          {ICONS["grid"]}
+        </button>
         <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-nav-toggle>
           {ICONS["menu"]}
         </button>
@@ -311,11 +378,57 @@ def render_page(
     </div>
   </header>
 
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside id="dojo-contact-drawer" class="contact-drawer" aria-label="Info dan kontak cepat DOJO" aria-hidden="true" data-contact-drawer>
+    <div class="drawer-watermark" aria-hidden="true">DOJO</div>
+    <div class="drawer-head">
+      <a href="/" class="logo" aria-label="DOJO Home">
+        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
+      </a>
+      <button type="button" class="drawer-close" aria-label="Tutup panel kontak" data-drawer-close>
+        {ICONS["close"]}
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-eyebrow">Digital Optimization Journey</div>
+      <p class="drawer-mission">Kami membantu UMKM Indonesia membangun fondasi website, ditemukan organik di Google, dan menjalankan iklan yang terukur.</p>
+
+      <div class="drawer-contact-block">
+        <span class="drawer-label">Konsultasi WhatsApp</span>
+        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="drawer-wa-num" data-wa-source="drawer">+62 878-9225-1216</a>
+        <span class="drawer-note">Senin – Sabtu · 09.00 – 17.00 WIB</span>
+      </div>
+
+      <div class="drawer-contact-block">
+        <span class="drawer-label">Cakupan Layanan</span>
+        <div class="drawer-scope">Website · SEO · Google Ads · Meta Ads</div>
+        <span class="drawer-note">Fokus UMKM di seluruh Indonesia</span>
+      </div>
+
+      <div class="drawer-cta-wrap">
+        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="drawer-cta">Mulai Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <span class="drawer-label" style="margin-bottom:10px;">Jelajahi Cepat</span>
+      <div class="drawer-pills">
+        <a href="/layanan/website/" class="drawer-pill">Website</a>
+        <a href="/layanan/seo/" class="drawer-pill">SEO</a>
+        <a href="/layanan/google-ads/" class="drawer-pill">Google Ads</a>
+        <a href="/layanan/meta-ads/" class="drawer-pill">Meta Ads</a>
+        <a href="/harga/" class="drawer-pill">Harga</a>
+        <a href="/kontak/" class="drawer-pill">Kontak</a>
+      </div>
+    </div>
+  </aside>
+
   <div class="mobile-menu" data-mobile-menu>
     {mobile_links_html}
     <a href="/kontak/" class="mobile-nav-link">Kontak <span>→</span></a>
     <div style="margin-top:20px;">
-      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
+      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
     </div>
   </div>
 
@@ -328,7 +441,7 @@ def render_page(
       <div class="footer-grid">
         <div>
           <a href="/" class="logo" aria-label="DOJO Home">
-            <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
+            <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
           </a>
           <p class="footer-brand-desc">
             <strong>Digital Optimization Journey</strong><br>

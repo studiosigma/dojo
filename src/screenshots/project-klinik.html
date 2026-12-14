@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+.win { left: 40px; top: 40px; width: 700px; height: 600px; border-radius: 10px 10px 0 0; }
+.lp-nav { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; border-bottom: 1px solid #eef0f2; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: #0f4c5c; }
+.brand i { width: 20px; height: 20px; border-radius: 50%; background: #2a9d8f; display: block; position: relative; }
+.brand i::after { content: ""; position: absolute; left: 6px; top: 5px; width: 8px; height: 10px; background: #fff; border-radius: 4px 4px 3px 3px; }
+.links { display: flex; gap: 20px; font-size: 13px; color: #4a5a62; }
+.links .on { color: #0f4c5c; font-weight: 700; }
+.body { padding: 24px 26px; }
+.crumb { font-size: 11.5px; color: #87939a; }
+h1 { font-size: 24px; letter-spacing: -0.02em; color: #0f2e36; font-weight: 800; margin-top: 6px; }
+.lead { font-size: 13px; color: #5b6770; line-height: 1.6; margin-top: 8px; max-width: 520px; }
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.svc div { border: 1px solid #e6eaed; border-radius: 10px; padding: 14px; }
+.svc b { font-size: 14px; color: #0f2e36; display: block; }
+.svc small { font-size: 11.5px; color: #6f7b82; display: block; margin-top: 4px; line-height: 1.45; }
+.svc span { display: inline-block; margin-top: 10px; font-size: 11.5px; color: #2a9d8f; font-weight: 600; }
+h2 { font-size: 15px; color: #0f2e36; margin: 22px 0 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; color: #87939a; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 0 8px; }
+td { padding: 9px 0; border-top: 1px solid #eef0f2; color: #26363c; }
+.phone { left: 680px; top: 86px; width: 240px; height: 492px; }
+.m-photo { height: 150px; background-image: url("photos/clinic.jpg"); }
+.m-body { padding: 14px; }
+.m-body b { font-size: 15px; color: #0f2e36; display: block; }
+.m-body small { font-size: 11px; color: #6f7b82; display: block; margin-top: 3px; }
+.m-row { display: flex; gap: 8px; margin-top: 12px; }
+.m-row span { flex: 1; text-align: center; font-size: 11px; color: #0f4c5c; border: 1px solid #d7dee2; border-radius: 16px; padding: 7px 0; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.slots span { font-size: 11px; text-align: center; border: 1px solid #d7dee2; border-radius: 6px; padding: 7px 0; color: #26363c; }
+.slots .on { background: #e3f2ef; border-color: #2a9d8f; color: #0f4c5c; font-weight: 700; }
+.m-label { font-size: 11px; font-weight: 700; color: #0f2e36; margin-top: 14px; }
+.m-body .btn-wa { width: 100%; justify-content: center; font-size: 12px; padding: 11px; margin-top: 14px; }
+</style></head>
+<body>
+  <div class="win">
+    <div class="win-top">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="nav-arrows">‹ ›</div>
+      <div class="url"><span class="lock"></span>kliniksenyumsehat.id<span class="path">/layanan</span></div>
+    </div>
+    <div class="lp-nav">
+      <div class="brand"><i></i>Klinik Senyum Sehat</div>
+      <div class="links"><span class="on">Layanan</span><span>Dokter</span><span>Lokasi</span></div>
+    </div>
+    <div class="body">
+      <div class="crumb">Beranda / Layanan</div>
+      <h1>Layanan Perawatan Gigi</h1>
+      <p class="lead">Setiap layanan punya halaman sendiri berisi penjelasan, durasi perawatan, dan jadwal dokter yang tersedia.</p>
+      <div class="svc">
+        <div><b>Scaling &amp; Pembersihan</b><small>Membersihkan karang gigi, sekitar 30–45 menit.</small><span>Lihat detail →</span></div>
+        <div><b>Tambal Gigi</b><small>Bahan komposit sewarna gigi.</small><span>Lihat detail →</span></div>
+        <div><b>Konsultasi Ortodonti</b><small>Pemeriksaan awal sebelum pemasangan behel.</small><span>Lihat detail →</span></div>
+        <div><b>Gigi Anak</b><small>Perawatan ramah anak dengan pendampingan.</small><span>Lihat detail →</span></div>
+      </div>
+      <h2>Jadwal Dokter</h2>
+      <table>
+        <tr><th>Hari</th><th>Jam</th><th>Layanan</th></tr>
+        <tr><td>Senin – Jumat</td><td>09.00 – 20.00</td><td>Umum &amp; Scaling</td></tr>
+        <tr><td>Sabtu</td><td>09.00 – 15.00</td><td>Ortodonti</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="phone"><div class="phone-screen">
+    <div class="phone-status"><span>09.41</span><span class="notch"></span><span class="icons"><s></s><b></b></span></div>
+    <div class="m-photo photo"></div>
+    <div class="m-body">
+      <b>Klinik Senyum Sehat</b>
+      <small>Klinik gigi · Buka hingga 20.00</small>
+      <div class="m-row"><span>Rute</span><span>Telepon</span></div>
+      <div class="m-label">Pilih jam kunjungan</div>
+      <div class="slots"><span>10.00</span><span class="on">13.00</span><span>16.00</span></div>
+      <span class="btn-wa"><span class="wa-ico"></span>Reservasi via WhatsApp</span>
+    </div>
+  </div></div>
+</body></html>
