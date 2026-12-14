@@ -12,17 +12,24 @@
     syncNavbarScroll();
   }
 
-  // Mega-menu interactive toggle for keyboard / touch / anchor navigation
+  // Mega-menu interactive toggle (hover on mouse, tap-to-open on touch, clean navigate on click)
   const megaWrap = document.querySelector('[data-mega-wrap]');
   const megaTrigger = document.querySelector('[data-mega-trigger]');
   if (megaWrap && megaTrigger) {
+    let lastPointerType = 'mouse';
+
     function setMegaOpen(open) {
       megaWrap.classList.toggle('is-open', open);
       megaTrigger.setAttribute('aria-expanded', String(open));
     }
 
+    megaTrigger.addEventListener('pointerdown', (e) => {
+      lastPointerType = e.pointerType || 'mouse';
+    });
+
     megaTrigger.addEventListener('click', (e) => {
-      if (window.innerWidth > 960 && !megaWrap.classList.contains('is-open')) {
+      const canHover = window.matchMedia('(hover: hover)').matches && lastPointerType !== 'touch';
+      if (!canHover && window.innerWidth > 960 && !megaWrap.classList.contains('is-open')) {
         e.preventDefault();
         setMegaOpen(true);
         return;
@@ -36,7 +43,7 @@
       megaWrap.classList.remove('suppress-hover');
     });
 
-    megaWrap.querySelectorAll('.nav-mega-item').forEach((link) => {
+    megaWrap.querySelectorAll('.nav-mega-item, [data-mega-close]').forEach((link) => {
       link.addEventListener('click', () => {
         setMegaOpen(false);
         megaWrap.classList.add('suppress-hover');

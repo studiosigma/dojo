@@ -281,19 +281,23 @@ def render_page(
     )
 
     service_dropdown_items = [
-        ("website", "WB", "Website", "Website Development", "Bangun fondasi digital"),
-        ("seo", "SE", "SEO", "SEO Optimization", "Muncul organik di Google"),
-        ("google-ads", "GA", "Google Ads", "Google Ads", "Tangkap calon pembeli aktif"),
-        ("meta-ads", "MA", "Meta Ads", "Meta Ads", "Jangkau audiens IG & FB"),
+        ("website", "01", "Website", "Bangun fondasi digital bisnis", "Mulai Rp999K"),
+        ("seo", "02", "SEO", "Muncul organik di Google", "Mulai Rp799K/bln"),
+        ("google-ads", "03", "Google Ads", "Tangkap niat beli aktif", "Mulai Rp999K/bln"),
+        ("meta-ads", "04", "Meta Ads", "Jangkau audiens IG & FB", "Mulai Rp999K/bln"),
     ]
 
     mega_items_html = "\n              ".join(
-        f"""<a href="/layanan/{slug}/" class="nav-mega-item">
-                <span class="nav-mega-code" aria-hidden="true">{code}</span>
-                <span class="nav-mega-title">{full_name}</span>
+        f"""<a href="/layanan/{slug}/" class="nav-mega-item{' is-current' if path == f'/layanan/{slug}/' else ''}" role="menuitem">
+                <div class="nav-mega-top">
+                  <span class="nav-mega-icon" aria-hidden="true">{ICONS[slug]}</span>
+                  <span class="nav-mega-num">{num}</span>
+                </div>
+                <span class="nav-mega-title">{title_name}</span>
                 <span class="nav-mega-sub">{desc}</span>
+                <span class="nav-mega-price">{price}</span>
               </a>"""
-        for slug, code, _, full_name, desc in service_dropdown_items
+        for slug, num, title_name, desc, price in service_dropdown_items
     )
 
     nav_items = [
@@ -313,8 +317,17 @@ def render_page(
                 f"""<div class="nav-item-dropdown" data-mega-wrap>
             <a href="{href}" class="nav-link{active_cls}" aria-expanded="false" aria-haspopup="true" data-mega-trigger>{label} {ICONS["chevron"]}</a>
             <div class="nav-mega" role="menu" aria-label="Pilihan Layanan DOJO" data-mega-panel>
-              <div class="nav-mega-grid">
-                {mega_items_html}
+              <div class="nav-mega-box">
+                <div class="nav-mega-grid">
+                  {mega_items_html}
+                </div>
+                <div class="nav-mega-footer">
+                  <span>Bingung pilih layanan?</span>
+                  <div class="nav-mega-footer-links">
+                    <a href="/#journey" data-mega-close>Cek DOJO Journey →</a>
+                    <a href="/harga/" data-mega-close>Lihat Paket Harga →</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>"""
@@ -324,8 +337,8 @@ def render_page(
     nav_links_html = "\n          ".join(nav_parts)
 
     mobile_sublinks = "\n        ".join(
-        f'<a href="/layanan/{slug}/" class="mobile-sublink"><span>{short_name}</span> {ICONS["arrow-right"]}</a>'
-        for slug, _, short_name, _, _ in service_dropdown_items
+        f'<a href="/layanan/{slug}/" class="mobile-sublink"><span>{title_name}</span> {ICONS["arrow-right"]}</a>'
+        for slug, _, title_name, _, _ in service_dropdown_items
     )
 
     mobile_links_html = f"""<a href="/" class="mobile-nav-link"><span>Beranda</span> {ICONS["arrow-right"]}</a>
@@ -383,8 +396,7 @@ def render_page(
   <header class="{navbar_cls}" data-navbar>
     <div class="container navbar-inner">
       <a href="/" class="logo" aria-label="DOJO Home">
-        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
-        <span class="logo-tagline">Digital Optimization Journey</span>
+        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="109" height="24">
       </a>
 
       <nav class="nav-pill" aria-label="Navigasi utama">
