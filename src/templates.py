@@ -36,12 +36,18 @@ def render_screen_picture(
     name: str,
     alt: str,
     *,
-    eager: bool = False,
+    eager: bool = True,
+    priority: bool = False,
     cls: str = "screen-img",
     sizes: str = "(max-width: 860px) 100vw, 540px",
 ) -> str:
     """Render responsive WebP/JPEG mockup screenshot with explicit dimensions."""
-    loading_attr = 'fetchpriority="high" decoding="sync"' if eager else 'loading="lazy" decoding="async"'
+    if priority:
+        loading_attr = 'fetchpriority="high" decoding="sync"'
+    elif eager:
+        loading_attr = 'loading="eager" decoding="async"'
+    else:
+        loading_attr = 'loading="lazy" decoding="async"'
     return (
         f'<picture>'
         f'<source type="image/webp" srcset="/assets/img/screens/{name}-720.webp 720w, /assets/img/screens/{name}-1200.webp 1200w" sizes="{sizes}">'
@@ -263,19 +269,19 @@ def render_page(
     )
 
     service_dropdown_items = [
-        ("website", "WB", "Website Development", "Bangun fondasi digital bisnis"),
-        ("seo", "SE", "SEO Optimization", "Muncul organik di Google"),
-        ("google-ads", "GA", "Google Ads", "Tangkap calon pembeli aktif"),
-        ("meta-ads", "MA", "Meta Ads", "Jangkau audiens IG & FB"),
+        ("website", "WB", "Website", "Website Development", "Bangun fondasi digital"),
+        ("seo", "SE", "SEO", "SEO Optimization", "Muncul organik di Google"),
+        ("google-ads", "GA", "Google Ads", "Google Ads", "Tangkap calon pembeli aktif"),
+        ("meta-ads", "MA", "Meta Ads", "Meta Ads", "Jangkau audiens IG & FB"),
     ]
 
     mega_items_html = "\n              ".join(
         f"""<a href="/layanan/{slug}/" class="nav-mega-item">
                 <span class="nav-mega-code" aria-hidden="true">{code}</span>
-                <span class="nav-mega-title">{name}</span>
+                <span class="nav-mega-title">{full_name}</span>
                 <span class="nav-mega-sub">{desc}</span>
               </a>"""
-        for slug, code, name, desc in service_dropdown_items
+        for slug, code, _, full_name, desc in service_dropdown_items
     )
 
     nav_items = [
@@ -306,17 +312,17 @@ def render_page(
     nav_links_html = "\n          ".join(nav_parts)
 
     mobile_sublinks = "\n        ".join(
-        f'<a href="/layanan/{slug}/" class="mobile-sublink">{name.split()[0]} →</a>'
-        for slug, _, name, _ in service_dropdown_items
+        f'<a href="/layanan/{slug}/" class="mobile-sublink"><span>{short_name}</span> {ICONS["arrow-right"]}</a>'
+        for slug, _, short_name, _, _ in service_dropdown_items
     )
 
-    mobile_links_html = f"""<a href="/" class="mobile-nav-link">Beranda <span>→</span></a>
-    <a href="/#layanan" class="mobile-nav-link">Layanan <span>→</span></a>
+    mobile_links_html = f"""<a href="/" class="mobile-nav-link"><span>Beranda</span> {ICONS["arrow-right"]}</a>
+    <a href="/#layanan" class="mobile-nav-link"><span>Layanan</span> {ICONS["arrow-right"]}</a>
     <div class="mobile-sublinks" aria-label="Pilihan layanan">
       {mobile_sublinks}
     </div>
     """ + "\n    ".join(
-        f'<a href="{href}" class="mobile-nav-link">{label} <span>→</span></a>'
+        f'<a href="{href}" class="mobile-nav-link"><span>{label}</span> {ICONS["arrow-right"]}</a>'
         for key, label, href in nav_items if key not in ("home", "layanan")
     )
 
@@ -381,7 +387,8 @@ def render_page(
           {ICONS["grid"]}
         </button>
         <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-nav-toggle>
-          {ICONS["menu"]}
+          <span class="nav-toggle-menu" aria-hidden="true">{ICONS["menu"]}</span>
+          <span class="nav-toggle-close" aria-hidden="true">{ICONS["close"]}</span>
         </button>
       </div>
     </div>
@@ -442,9 +449,9 @@ def render_page(
 
   <div class="mobile-menu" data-mobile-menu>
     {mobile_links_html}
-    <a href="/kontak/" class="mobile-nav-link">Kontak <span>→</span></a>
-    <div style="margin-top:20px;">
-      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
+    <a href="/kontak/" class="mobile-nav-link"><span>Kontak</span> {ICONS["arrow-right"]}</a>
+    <div class="mobile-menu-cta">
+      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 

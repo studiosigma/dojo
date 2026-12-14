@@ -47,7 +47,7 @@ SERVICE_SCREEN_META = {
 
 def render_service_preview(slug: str, *, eager: bool = False) -> str:
     screen_name, alt_text = SERVICE_SCREEN_META[slug]
-    return render_screen_picture(screen_name, alt_text, eager=eager, cls="screen-img")
+    return render_screen_picture(screen_name, alt_text, eager=True, priority=eager, cls="screen-img")
 
 
 def build_homepage() -> str:

@@ -148,16 +148,20 @@
   const mobileMenu = document.querySelector('[data-mobile-menu]');
 
   if (navToggle && mobileMenu) {
+    function setMobileMenuOpen(open) {
+      mobileMenu.classList.toggle('open', open);
+      if (navbarEl) navbarEl.classList.toggle('is-menu-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
     function closeMobileMenu() {
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      setMobileMenuOpen(false);
     }
 
     navToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      setMobileMenuOpen(!mobileMenu.classList.contains('open'));
     });
 
     mobileMenu.querySelectorAll('a').forEach((link) => {
