@@ -7,11 +7,11 @@ from src.templates import (
     ICONS,
     wa_link,
     render_page,
+    render_project_card,
     render_faq,
     render_journey_finder,
     render_final_cta,
     render_breadcrumbs,
-    render_project_card,
     breadcrumb_schema,
     faq_schema,
 )
@@ -171,7 +171,7 @@ def build_pricing_page() -> str:
     </section>
 
     {render_faq(HOME_FAQS[:4], heading="Pertanyaan Seputar Harga")}
-    {render_final_cta(secondary_href="/#layanan", secondary_label="Lihat Layanan", subtle=True)}
+    {render_final_cta(secondary_href="/#layanan", secondary_label="Lihat Layanan")}
     """
 
     return render_page(
@@ -233,7 +233,7 @@ def build_about_page() -> str:
       </div>
     </section>
 
-    {render_final_cta(subtle=True)}
+    {render_final_cta()}
     """
 
     return render_page(
@@ -249,7 +249,10 @@ def build_about_page() -> str:
 def build_portfolio_page() -> str:
     crumbs = [("Beranda", "/"), ("Portfolio", "/portfolio/")]
 
-    cards = [render_project_card(p, heading_tag="h2") for p in SELECTED_PROJECTS]
+    cards = [
+        render_project_card(p, heading_tag="h2", reveal=False)
+        for p in SELECTED_PROJECTS
+    ]
 
     body_html = f"""
     <section class="section section-hero">
@@ -501,7 +504,7 @@ def build_article_page(art: dict) -> str:
       </div>
     </section>
 
-    {render_final_cta(subtle=True)}
+    {render_final_cta()}
     """
 
     article_url = f"{SITE_URL}/insight/{art['slug']}/"

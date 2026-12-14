@@ -2,20 +2,159 @@
 (function () {
   'use strict';
 
+  // Overlay navbar scroll transition on homepage dark hero
+  const navbarEl = document.querySelector('[data-navbar]');
+  if (navbarEl && navbarEl.classList.contains('navbar-overlay')) {
+    function syncNavbarScroll() {
+      navbarEl.classList.toggle('is-scrolled', window.scrollY > 36);
+    }
+    window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+    syncNavbarScroll();
+  }
+
+  // Mega-menu interactive toggle for keyboard / touch users
+  const megaWrap = document.querySelector('[data-mega-wrap]');
+  const megaTrigger = document.querySelector('[data-mega-trigger]');
+  if (megaWrap && megaTrigger) {
+    function setMegaOpen(open) {
+      megaWrap.classList.toggle('is-open', open);
+      megaTrigger.setAttribute('aria-expanded', String(open));
+    }
+
+    megaTrigger.addEventListener('click', (e) => {
+      if (window.innerWidth > 960 && !megaWrap.classList.contains('is-open')) {
+        e.preventDefault();
+        setMegaOpen(true);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!megaWrap.contains(e.target)) setMegaOpen(false);
+    });
+  }
+
+  // Slide-over Quick Contact Drawer (top-right circular button)
+  const drawerOpenBtn = document.querySelector('[data-drawer-open]');
+  const drawerCloseBtn = document.querySelector('[data-drawer-close]');
+  const quickDrawer = document.querySelector('[data-quick-drawer]');
+  const drawerBackdrop = document.querySelector('[data-drawer-backdrop]');
+
+  function setDrawerOpen(open) {
+    if (!quickDrawer || !drawerBackdrop) return;
+    quickDrawer.classList.toggle('is-open', open);
+    drawerBackdrop.classList.toggle('is-open', open);
+    quickDrawer.setAttribute('aria-hidden', String(!open));
+    if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open && drawerCloseBtn) drawerCloseBtn.focus();
+  }
+
+  if (drawerOpenBtn && quickDrawer) {
+    drawerOpenBtn.addEventListener('click', () => setDrawerOpen(true));
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  }
+
+  // Quick Search Modal
+  const searchOpenBtn = document.querySelector('[data-search-open]');
+  const searchCloseBtn = document.querySelector('[data-search-close]');
+  const searchModal = document.querySelector('[data-search-modal]');
+  const searchBackdrop = document.querySelector('[data-search-backdrop]');
+  const searchInput = document.querySelector('[data-search-input]');
+  const searchResults = document.querySelector('[data-search-results]');
+  let searchCache = null;
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+  }
+
+  function renderSearchList(items, query) {
+    if (!searchResults) return;
+    const q = (query || '').trim().toLowerCase();
+    const matches = q
+      ? items.filter((item) => (
+          item.title.toLowerCase().includes(q)
+          || item.category.toLowerCase().includes(q)
+          || item.desc.toLowerCase().includes(q)
+        ))
+      : items.slice(0, 6);
+
+    if (!matches.length) {
+      searchResults.innerHTML = '<div class="search-modal-hint">Tidak ada hasil yang cocok. Coba kata kunci "Website", "SEO", "Google Ads", atau "Meta Ads".</div>';
+      return;
+    }
+
+    searchResults.innerHTML = matches.slice(0, 8).map((item) => (
+      `<a href="${escapeHtml(item.url)}" class="search-result-item">
+        <span class="search-result-cat">${escapeHtml(item.category)}</span>
+        <span class="search-result-title">${escapeHtml(item.title)}</span>
+        <span class="search-result-desc">${escapeHtml(item.desc)}</span>
+      </a>`
+    )).join('');
+  }
+
+  async function ensureSearchIndex() {
+    if (searchCache) return searchCache;
+    try {
+      const res = await fetch('/assets/js/search-index.json');
+      if (res.ok) searchCache = await res.json();
+    } catch (_) {
+      searchCache = [];
+    }
+    return searchCache || [];
+  }
+
+  async function setSearchOpen(open) {
+    if (!searchModal || !searchBackdrop) return;
+    searchModal.classList.toggle('is-open', open);
+    searchBackdrop.classList.toggle('is-open', open);
+    searchModal.setAttribute('aria-hidden', String(!open));
+    if (searchOpenBtn) searchOpenBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      const items = await ensureSearchIndex();
+      renderSearchList(items, searchInput ? searchInput.value : '');
+      if (searchInput) searchInput.focus();
+    }
+  }
+
+  if (searchOpenBtn && searchModal) {
+    searchOpenBtn.addEventListener('click', () => setSearchOpen(true));
+    if (searchCloseBtn) searchCloseBtn.addEventListener('click', () => setSearchOpen(false));
+    if (searchBackdrop) searchBackdrop.addEventListener('click', () => setSearchOpen(false));
+    if (searchInput) {
+      searchInput.addEventListener('input', async () => {
+        const items = await ensureSearchIndex();
+        renderSearchList(items, searchInput.value);
+      });
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (megaWrap && megaWrap.classList.contains('is-open')) {
+        megaWrap.classList.remove('is-open');
+        if (megaTrigger) megaTrigger.setAttribute('aria-expanded', 'false');
+      }
+      if (quickDrawer && quickDrawer.classList.contains('is-open')) setDrawerOpen(false);
+      if (searchModal && searchModal.classList.contains('is-open')) setSearchOpen(false);
+    }
+  });
+
   // Mobile navigation toggle
   const navToggle = document.querySelector('[data-nav-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
 
-  function closeMobileMenu() {
-    if (!mobileMenu || !navToggle) return;
-    mobileMenu.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
   if (navToggle && mobileMenu) {
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
     navToggle.addEventListener('click', () => {
-      if (typeof closeContactDrawer === 'function') closeContactDrawer();
       const isOpen = mobileMenu.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -24,81 +163,14 @@
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMobileMenu);
     });
-  }
 
-  // Right Quick-Contact Slide Drawer (Desktop & Mobile)
-  const drawerOpenBtns = document.querySelectorAll('[data-drawer-open]');
-  const contactDrawer = document.querySelector('[data-contact-drawer]');
-  const drawerBackdrop = document.querySelector('[data-drawer-backdrop]');
-  const drawerCloseBtn = document.querySelector('[data-drawer-close]');
-  let lastDrawerTrigger = null;
-
-  function closeContactDrawer() {
-    if (!contactDrawer) return;
-    contactDrawer.classList.remove('open');
-    contactDrawer.setAttribute('aria-hidden', 'true');
-    if (drawerBackdrop) {
-      drawerBackdrop.classList.remove('open');
-      drawerBackdrop.hidden = true;
-    }
-    drawerOpenBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    if (!mobileMenu || !mobileMenu.classList.contains('open')) {
-      document.body.style.overflow = '';
-    }
-  }
-
-  function openContactDrawer(trigger) {
-    if (!contactDrawer) return;
-    closeMobileMenu();
-    lastDrawerTrigger = trigger || null;
-    if (drawerBackdrop) {
-      drawerBackdrop.hidden = false;
-      window.requestAnimationFrame(() => drawerBackdrop.classList.add('open'));
-    }
-    contactDrawer.classList.add('open');
-    contactDrawer.setAttribute('aria-hidden', 'false');
-    drawerOpenBtns.forEach((b) => b.setAttribute('aria-expanded', 'true'));
-    document.body.style.overflow = 'hidden';
-    if (drawerCloseBtn) drawerCloseBtn.focus();
-  }
-
-  if (contactDrawer && drawerOpenBtns.length) {
-    drawerOpenBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (contactDrawer.classList.contains('open')) {
-          closeContactDrawer();
-        } else {
-          openContactDrawer(btn);
-        }
-      });
-    });
-
-    if (drawerCloseBtn) {
-      drawerCloseBtn.addEventListener('click', () => {
-        closeContactDrawer();
-        if (lastDrawerTrigger) lastDrawerTrigger.focus();
-      });
-    }
-
-    if (drawerBackdrop) {
-      drawerBackdrop.addEventListener('click', closeContactDrawer);
-    }
-
-    contactDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeContactDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+        navToggle.focus();
+      }
     });
   }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (contactDrawer && contactDrawer.classList.contains('open')) {
-      closeContactDrawer();
-      if (lastDrawerTrigger) lastDrawerTrigger.focus();
-    } else if (mobileMenu && mobileMenu.classList.contains('open')) {
-      closeMobileMenu();
-      if (navToggle) navToggle.focus();
-    }
-  });
 
   // Smart Mobile Sticky CTA: show after scrolling past hero, hide near final CTA
   const stickyCta = document.querySelector('.mobile-sticky-cta');
@@ -171,7 +243,7 @@
           }
         });
       },
-      { threshold: 0.01, rootMargin: '120px 0px -10px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {

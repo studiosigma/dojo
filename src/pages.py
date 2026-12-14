@@ -7,12 +7,12 @@ from src.templates import (
     ICONS,
     wa_link,
     render_page,
+    render_screen_picture,
+    render_project_card,
     render_faq,
     render_journey_finder,
     render_final_cta,
     render_breadcrumbs,
-    render_screenshot,
-    render_project_card,
     breadcrumb_schema,
     faq_schema,
 )
@@ -37,148 +37,56 @@ def _related_articles_for_service(slug: str) -> list[dict]:
     return matched[:3]
 
 
-SERVICE_SCREENSHOTS = {
-    "website": (
-        "website",
-        "Contoh website profil dan katalog UMKM di tampilan desktop dan ponsel dengan tombol konsultasi WhatsApp",
-    ),
-    "seo": (
-        "seo",
-        "Simulasi halaman hasil pencarian Google organik dan profil bisnis lokal untuk halaman layanan UMKM yang terstruktur",
-    ),
-    "google-ads": (
-        "google-ads",
-        "Contoh iklan pencarian Google Ads di ponsel yang mengarah ke landing page layanan klinik dengan tombol WhatsApp",
-    ),
-    "meta-ads": (
-        "meta-ads",
-        "Alur kampanye Meta Ads dari iklan feed Instagram menuju percakapan WhatsApp bisnis untuk pemesanan katering",
-    ),
+SERVICE_SCREEN_META = {
+    "website": ("website", "Contoh desain website bisnis kemasan UMKM di layar desktop dan smartphone yang responsif serta terintegrasi WhatsApp"),
+    "seo": ("seo", "Contoh hasil pencarian Google dan profil bisnis lokal yang teroptimasi untuk kata kunci produk UMKM"),
+    "google-ads": ("google-ads", "Contoh iklan Google Search dengan ekstensi lengkap yang mengarah ke landing page layanan klinik dan WhatsApp"),
+    "meta-ads": ("meta-ads", "Contoh alur iklan Instagram Feed menuju percakapan WhatsApp bisnis katering harian"),
 }
 
 
 def render_service_preview(slug: str, *, eager: bool = False) -> str:
-    img_name, alt_text = SERVICE_SCREENSHOTS[slug]
-    return render_screenshot(
-        img_name,
-        alt_text,
-        sizes="(max-width: 860px) 100vw, 536px",
-        eager=eager,
-    )
+    screen_name, alt_text = SERVICE_SCREEN_META[slug]
+    return render_screen_picture(screen_name, alt_text, eager=eager, cls="screen-img")
 
 
 def build_homepage() -> str:
-    # 1. Hero + Abstract Digital Growth Schematic
+    # 1. Full-Bleed Atmospheric Editorial Hero (adapted from marketlab.id pill + bottom anchor UX)
     hero_html = f"""
-    <section class="section section-hero section-hero-home">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="eyebrow eyebrow-accent">DIGITAL OPTIMIZATION JOURNEY</div>
+    <section class="hero-editorial section-hero">
+      <div class="hero-editorial-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/hero-growth-800.webp 800w, /assets/img/hero-growth-1440.webp 1440w" sizes="100vw">
+          <img src="/assets/img/hero-growth-1440.jpg" srcset="/assets/img/hero-growth-800.jpg 800w, /assets/img/hero-growth-1440.jpg 1440w" sizes="100vw" alt="Ilustrasi pertumbuhan bisnis digital UMKM bersama DOJO" width="1440" height="810" class="hero-editorial-bg" fetchpriority="high" decoding="sync">
+        </picture>
+        <div class="hero-editorial-scrim"></div>
+      </div>
+
+      <div class="container hero-editorial-inner">
+        <div class="hero-editorial-center">
+          <div class="hero-editorial-brandwrap">
             <h1>Build. Get Found. Grow<span class="word-accent-dot">.</span></h1>
-            <p class="hero-sub">Kami membantu UMKM membangun kehadiran digital, ditemukan calon pelanggan, dan tumbuh online.</p>
-            <div class="hero-pills" aria-label="Empat layanan inti DOJO">
-              <a href="/layanan/website/" class="hero-pill">Website</a>
-              <a href="/layanan/seo/" class="hero-pill">SEO</a>
-              <a href="/layanan/google-ads/" class="hero-pill">Google Ads</a>
-              <a href="/layanan/meta-ads/" class="hero-pill">Meta Ads</a>
-            </div>
-            <div class="btn-group hero-cta">
-              <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-wa-source="hero">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a href="#layanan" class="btn btn-secondary">Lihat Layanan</a>
-            </div>
-            <div class="hero-trust-row">
-              <span class="hero-trust-item"><span class="hero-trust-mark" aria-hidden="true"></span>Fokus UMKM Indonesia</span>
-              <span class="hero-trust-item"><span class="hero-trust-mark" aria-hidden="true"></span>Harga &amp; scope jelas</span>
-              <span class="hero-trust-item"><span class="hero-trust-mark" aria-hidden="true"></span>Konsultasi langsung WhatsApp</span>
+            <p class="hero-editorial-sublabel">DOJO Digital Optimization Journey</p>
+          </div>
+        </div>
+
+        <div class="hero-editorial-bottom">
+          <div class="hero-editorial-left">
+            <p class="hero-editorial-desc">Kami membantu UMKM membangun kehadiran digital, ditemukan calon pelanggan, dan tumbuh online secara terukur.</p>
+            <div class="hero-editorial-pills" aria-label="Empat layanan inti DOJO">
+              <a href="/layanan/website/" class="hero-pill-tag">Website</a>
+              <a href="/layanan/seo/" class="hero-pill-tag">SEO</a>
+              <a href="/layanan/google-ads/" class="hero-pill-tag">Google Ads</a>
+              <a href="/layanan/meta-ads/" class="hero-pill-tag">Meta Ads</a>
             </div>
           </div>
 
-          <div class="schematic" aria-label="Arsitektur pertumbuhan digital DOJO">
-            <div class="schematic-head">
-              <span class="schematic-title">Growth System</span>
-              <span class="schematic-tag">UMKM Digital Flow</span>
+          <div class="hero-editorial-right">
+            <div class="btn-group">
+              <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-light" data-wa-source="hero">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a href="#journey" class="btn btn-hero-ghost">Lihat DOJO Journey ↓</a>
             </div>
-
-            <div class="schematic-body">
-              <a href="/layanan/website/" class="flow-node flow-node-link">
-                <div class="flow-node-left">
-                  <div class="flow-icon">{ICONS["website"]}</div>
-                  <div>
-                    <div class="flow-label">Website</div>
-                    <div class="flow-sub">Digital foundation &amp; conversion hub</div>
-                  </div>
-                </div>
-                <span class="flow-step-id">01 Build</span>
-              </a>
-
-              <div class="flow-arrow" aria-hidden="true">↓</div>
-
-              <a href="/layanan/seo/" class="flow-node flow-node-link">
-                <div class="flow-node-left">
-                  <div class="flow-icon">{ICONS["seo"]}</div>
-                  <div>
-                    <div class="flow-label">SEO</div>
-                    <div class="flow-sub">Organic search visibility</div>
-                  </div>
-                </div>
-                <span class="flow-step-id">02 Get Found</span>
-              </a>
-
-              <div class="flow-arrow" aria-hidden="true">↓</div>
-
-              <div class="flow-split">
-                <a href="/layanan/google-ads/" class="flow-node flow-node-link">
-                  <div class="flow-node-left">
-                    <div class="flow-icon">{ICONS["google-ads"]}</div>
-                    <div>
-                      <div class="flow-label">Google Ads</div>
-                      <div class="flow-sub">Capture intent</div>
-                    </div>
-                  </div>
-                </a>
-                <a href="/layanan/meta-ads/" class="flow-node flow-node-link">
-                  <div class="flow-node-left">
-                    <div class="flow-icon">{ICONS["meta-ads"]}</div>
-                    <div>
-                      <div class="flow-label">Meta Ads</div>
-                      <div class="flow-sub">Create demand</div>
-                    </div>
-                  </div>
-                </a>
-              </div>
-
-              <div class="flow-arrow" aria-hidden="true">↓</div>
-
-              <div class="flow-node flow-node-accent">
-                <div class="flow-node-left">
-                  <div>
-                    <div class="flow-label">Leads</div>
-                    <div class="flow-sub">WhatsApp inquiries &amp; qualified prospects</div>
-                  </div>
-                </div>
-                <span class="flow-step-id" style="color:var(--accent);">Tracked</span>
-              </div>
-
-              <div class="flow-arrow" aria-hidden="true">↓</div>
-
-              <div class="flow-node flow-node-dark">
-                <div class="flow-node-left">
-                  <div>
-                    <div class="flow-label">Growth</div>
-                    <div class="flow-sub">Measurable optimization cycle</div>
-                  </div>
-                </div>
-                <span class="flow-step-id" style="color:rgba(255,255,255,0.72);">05 Scale</span>
-              </div>
-            </div>
-
-            <div class="schematic-metrics">
-              <div class="schematic-metric"><span>Website Traffic</span><span class="metric-arrow">↑</span></div>
-              <div class="schematic-metric"><span>Google Visibility</span><span class="metric-arrow">↑</span></div>
-              <div class="schematic-metric"><span>Leads</span><span class="metric-arrow">↑</span></div>
-              <div class="schematic-metric"><span>Conversion</span><span class="metric-arrow">↑</span></div>
-            </div>
+            <p class="hero-editorial-trust">Fokus UMKM Indonesia · Harga &amp; scope jelas · Respons cepat via WhatsApp</p>
           </div>
         </div>
       </div>
@@ -206,7 +114,7 @@ def build_homepage() -> str:
         )
 
     intro_html = f"""
-    <section class="section">
+    <section class="section section-subtle">
       <div class="container">
         <div class="section-header reveal">
           <h2>Digital solutions for growing businesses.</h2>
@@ -221,7 +129,7 @@ def build_homepage() -> str:
 
     # 3. Problem Section (Asymmetrical Editorial Split)
     problem_html = """
-    <section class="section section-subtle">
+    <section class="section">
       <div class="container">
         <div class="split-editorial">
           <div class="reveal">
@@ -303,7 +211,7 @@ def build_homepage() -> str:
             for f in svc["features"]
         )
         reverse_cls = " service-row-reverse" if idx % 2 == 1 else ""
-        preview_html = render_service_preview(svc["slug"])
+        preview_html = render_service_preview(svc["slug"], eager=False)
         service_rows.append(
             f"""
             <article class="service-row{reverse_cls} reveal">
@@ -497,7 +405,7 @@ def build_homepage() -> str:
 
     # 10. FAQ + Final CTA
     faq_html = render_faq(HOME_FAQS)
-    final_cta_html = render_final_cta(subtle=True)
+    final_cta_html = render_final_cta()
 
     org_schema = {
         "@context": "https://schema.org",
@@ -520,7 +428,6 @@ def build_homepage() -> str:
         title="DOJO — Digital Marketing untuk UMKM | Website, SEO & Ads",
         description="DOJO membantu UMKM mengembangkan bisnis melalui website profesional, SEO, Google Ads, dan Meta Ads. Mulai perjalanan digital bisnis Anda bersama DOJO.",
         path="/",
-        active_nav="beranda",
         body_html=(
             hero_html
             + intro_html
@@ -534,6 +441,8 @@ def build_homepage() -> str:
             + faq_html
             + final_cta_html
         ),
+        active_nav="home",
+        navbar_overlay=True,
         schemas=[org_schema, website_schema, faq_schema(HOME_FAQS)],
     )
 

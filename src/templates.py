@@ -26,42 +26,45 @@ ICONS = {
     "plus": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     "menu": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
     "chevron": '<svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
-    "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>',
+    "search": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>',
     "close": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
 }
 
 
-def render_screenshot(
+def render_screen_picture(
     name: str,
     alt: str,
     *,
-    sizes: str = "(max-width: 860px) 100vw, 540px",
     eager: bool = False,
+    cls: str = "screen-img",
+    sizes: str = "(max-width: 860px) 100vw, 540px",
 ) -> str:
-    loading = "eager" if eager else "lazy"
-    fetch = ' fetchpriority="high"' if eager else ""
-    esc_alt = html.escape(alt)
+    """Render responsive WebP/JPEG mockup screenshot with explicit dimensions."""
+    loading_attr = 'fetchpriority="high" decoding="sync"' if eager else 'loading="lazy" decoding="async"'
     return (
         f'<picture>'
         f'<source type="image/webp" srcset="/assets/img/screens/{name}-720.webp 720w, /assets/img/screens/{name}-1200.webp 1200w" sizes="{sizes}">'
         f'<img src="/assets/img/screens/{name}-1200.jpg" '
         f'srcset="/assets/img/screens/{name}-720.jpg 720w, /assets/img/screens/{name}-1200.jpg 1200w" '
-        f'sizes="{sizes}" alt="{esc_alt}" width="1200" height="800" loading="{loading}" decoding="async"{fetch}>'
+        f'sizes="{sizes}" '
+        f'alt="{html.escape(alt)}" width="1200" height="800" class="{cls}" {loading_attr}>'
         f'</picture>'
     )
 
 
 def render_project_card(project: dict, *, heading_tag: str = "h3", reveal: bool = False) -> str:
-    reveal_cls = " reveal" if reveal else ""
+    """Render a Selected Project card with a realistic UI screenshot preview."""
+    card_cls = "card card-project reveal" if reveal else "card card-project"
     thumb_html = ""
-    if project.get("image"):
+    if project.get("screen"):
         thumb_html = (
             f'<div class="project-thumb">'
-            f'{render_screenshot(project["image"], project["image_alt"], sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}'
+            f'{render_screen_picture(project["screen"], project["screen_alt"], sizes="(max-width: 860px) 100vw, 360px")}'
             f'</div>'
         )
     return f"""
-            <article class="card card-project{reveal_cls}">
+            <article class="{card_cls}">
               {thumb_html}
               <div class="project-card-body">
                 <div class="project-meta">
@@ -211,11 +214,9 @@ def render_final_cta(
     desc: str = "Tidak yakin harus mulai dari Website, SEO, Meta Ads, atau Google Ads? Ceritakan bisnis Anda. Kami bantu menentukan langkah yang paling masuk akal.",
     secondary_href: str = "/#layanan",
     secondary_label: str = "Lihat Layanan",
-    subtle: bool = False,
 ) -> str:
-    sec_cls = "section section-subtle" if subtle else "section"
     return f"""
-    <section class="{sec_cls}">
+    <section class="section">
       <div class="container">
         <div class="cta-box reveal">
           <div class="eyebrow" style="color:rgba(255,255,255,0.65);margin-bottom:0;">Digital Optimization Journey</div>
@@ -242,6 +243,7 @@ def render_page(
     schemas: list[dict] | None = None,
     og_type: str = "website",
     robots: str = "index, follow",
+    navbar_overlay: bool = False,
 ) -> str:
     canonical = f"{SITE_URL}{path}"
     og_image = f"{SITE_URL}/assets/img/og-image.png"
@@ -261,23 +263,23 @@ def render_page(
     )
 
     service_dropdown_items = [
-        ("01", "website", "Website", "Bangun fondasi digital bisnis"),
-        ("02", "seo", "SEO", "Muncul organik di Google"),
-        ("03", "google-ads", "Google Ads", "Tangkap calon pembeli aktif"),
-        ("04", "meta-ads", "Meta Ads", "Jangkau audiens IG & FB"),
+        ("website", "WB", "Website Development", "Bangun fondasi digital bisnis"),
+        ("seo", "SE", "SEO Optimization", "Muncul organik di Google"),
+        ("google-ads", "GA", "Google Ads", "Tangkap calon pembeli aktif"),
+        ("meta-ads", "MA", "Meta Ads", "Jangkau audiens IG & FB"),
     ]
 
-    dropdown_html = "\n            ".join(
-        f"""<a href="/layanan/{slug}/" class="nav-dropdown-link">
-              <div class="nav-dropdown-code">{num}</div>
-              <div class="nav-dropdown-title">{name}</div>
-              <div class="nav-dropdown-sub">{desc}</div>
-            </a>"""
-        for num, slug, name, desc in service_dropdown_items
+    mega_items_html = "\n              ".join(
+        f"""<a href="/layanan/{slug}/" class="nav-mega-item">
+                <span class="nav-mega-code" aria-hidden="true">{code}</span>
+                <span class="nav-mega-title">{name}</span>
+                <span class="nav-mega-sub">{desc}</span>
+              </a>"""
+        for slug, code, name, desc in service_dropdown_items
     )
 
     nav_items = [
-        ("beranda", "Beranda", "/"),
+        ("home", "Beranda", "/"),
         ("layanan", "Layanan", "/#layanan"),
         ("harga", "Harga", "/harga/"),
         ("portfolio", "Portfolio", "/portfolio/"),
@@ -290,10 +292,12 @@ def render_page(
         active_cls = " active" if active_nav == key else ""
         if key == "layanan":
             nav_parts.append(
-                f"""<div class="nav-item-dropdown">
-            <a href="{href}" class="nav-link{active_cls}">{label} {ICONS["chevron"]}</a>
-            <div class="nav-dropdown" role="menu" aria-label="Layanan DOJO">
-              {dropdown_html}
+                f"""<div class="nav-item-dropdown" data-mega-wrap>
+            <a href="{href}" class="nav-link{active_cls}" aria-expanded="false" aria-haspopup="true" data-mega-trigger>{label} {ICONS["chevron"]}</a>
+            <div class="nav-mega" role="menu" aria-label="Pilihan Layanan DOJO" data-mega-panel>
+              <div class="nav-mega-grid">
+                {mega_items_html}
+              </div>
             </div>
           </div>"""
             )
@@ -302,8 +306,8 @@ def render_page(
     nav_links_html = "\n          ".join(nav_parts)
 
     mobile_sublinks = "\n        ".join(
-        f'<a href="/layanan/{slug}/" class="mobile-sublink">{name} →</a>'
-        for _, slug, name, _ in service_dropdown_items
+        f'<a href="/layanan/{slug}/" class="mobile-sublink">{name.split()[0]} →</a>'
+        for slug, _, name, _ in service_dropdown_items
     )
 
     mobile_links_html = f"""<a href="/" class="mobile-nav-link">Beranda <span>→</span></a>
@@ -313,8 +317,10 @@ def render_page(
     </div>
     """ + "\n    ".join(
         f'<a href="{href}" class="mobile-nav-link">{label} <span>→</span></a>'
-        for key, label, href in nav_items if key not in ("beranda", "layanan")
+        for key, label, href in nav_items if key not in ("home", "layanan")
     )
+
+    navbar_cls = "navbar navbar-overlay" if navbar_overlay else "navbar"
 
     return f"""<!DOCTYPE html>
 <html lang="id">
@@ -326,7 +332,7 @@ def render_page(
   <link rel="canonical" href="{canonical}">
   <meta name="robots" content="{robots}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <meta name="theme-color" content="#0D1A2D">
+  <meta name="theme-color" content="#213759">
 
   <!-- Open Graph -->
   <meta property="og:type" content="{og_type}">
@@ -356,19 +362,22 @@ def render_page(
   {schema_tags}{ga4_snippet}
 </head>
 <body>
-  <header class="navbar">
+  <header class="{navbar_cls}" data-navbar>
     <div class="container navbar-inner">
       <a href="/" class="logo" aria-label="DOJO Home">
-        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
+        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
+        <span class="logo-tagline">Digital Optimization Journey</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigasi utama">
+      <nav class="nav-pill" aria-label="Navigasi utama">
         {nav_links_html}
       </nav>
 
       <div class="nav-actions">
-        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta btn-sm" data-wa-source="navbar">Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
-        <button class="nav-drawer-btn" type="button" aria-label="Buka info &amp; kontak cepat DOJO" aria-expanded="false" aria-controls="dojo-contact-drawer" data-drawer-open>
+        <button class="nav-icon-btn" type="button" aria-label="Cari layanan dan artikel" aria-controls="dojo-search-modal" aria-expanded="false" data-search-open>
+          {ICONS["search"]}
+        </button>
+        <button class="nav-drawer-btn" type="button" aria-label="Buka panel kontak cepat DOJO" aria-controls="dojo-quick-drawer" aria-expanded="false" data-drawer-open>
           {ICONS["grid"]}
         </button>
         <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-nav-toggle>
@@ -378,57 +387,64 @@ def render_page(
     </div>
   </header>
 
-  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
-  <aside id="dojo-contact-drawer" class="contact-drawer" aria-label="Info dan kontak cepat DOJO" aria-hidden="true" data-contact-drawer>
-    <div class="drawer-watermark" aria-hidden="true">DOJO</div>
-    <div class="drawer-head">
+  <div class="quick-drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="dojo-quick-drawer" class="quick-drawer" aria-label="Kontak & Informasi Cepat DOJO" aria-hidden="true" data-quick-drawer>
+    <div class="quick-drawer-watermark" aria-hidden="true">DOJO</div>
+    <div class="quick-drawer-head">
       <a href="/" class="logo" aria-label="DOJO Home">
-        <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
+        <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img logo-img-white" width="100" height="22">
       </a>
-      <button type="button" class="drawer-close" aria-label="Tutup panel kontak" data-drawer-close>
+      <button type="button" class="quick-drawer-close" aria-label="Tutup panel kontak" data-drawer-close>
         {ICONS["close"]}
       </button>
     </div>
 
-    <div class="drawer-body">
-      <div class="drawer-eyebrow">Digital Optimization Journey</div>
-      <p class="drawer-mission">Kami membantu UMKM Indonesia membangun fondasi website, ditemukan organik di Google, dan menjalankan iklan yang terukur.</p>
-
-      <div class="drawer-contact-block">
-        <span class="drawer-label">Konsultasi WhatsApp</span>
-        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="drawer-wa-num" data-wa-source="drawer">+62 878-9225-1216</a>
-        <span class="drawer-note">Senin – Sabtu · 09.00 – 17.00 WIB</span>
-      </div>
-
-      <div class="drawer-contact-block">
-        <span class="drawer-label">Cakupan Layanan</span>
-        <div class="drawer-scope">Website · SEO · Google Ads · Meta Ads</div>
-        <span class="drawer-note">Fokus UMKM di seluruh Indonesia</span>
-      </div>
-
-      <div class="drawer-cta-wrap">
-        <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="drawer-cta">Mulai Konsultasi Gratis <span class="btn-arrow" aria-hidden="true">→</span></a>
-      </div>
+    <div class="quick-drawer-statement">
+      KAMI MEMBANTU UMKM MEMBANGUN FONDASI DIGITAL, DITEMUKAN DI GOOGLE, DAN TUMBUH TERUKUR.
     </div>
 
-    <div class="drawer-foot">
-      <span class="drawer-label" style="margin-bottom:10px;">Jelajahi Cepat</span>
-      <div class="drawer-pills">
-        <a href="/layanan/website/" class="drawer-pill">Website</a>
-        <a href="/layanan/seo/" class="drawer-pill">SEO</a>
-        <a href="/layanan/google-ads/" class="drawer-pill">Google Ads</a>
-        <a href="/layanan/meta-ads/" class="drawer-pill">Meta Ads</a>
-        <a href="/harga/" class="drawer-pill">Harga</a>
-        <a href="/kontak/" class="drawer-pill">Kontak</a>
+    <div class="quick-drawer-contact">
+      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="quick-drawer-wa" data-wa-source="quick-drawer-number">+62 878-9225-1216</a>
+      <div class="quick-drawer-meta">Konsultasi Langsung via WhatsApp</div>
+      <div class="quick-drawer-sub">Senin – Sabtu · 09.00 – 17.00 WIB<br>Melayani UMKM di seluruh Indonesia</div>
+    </div>
+
+    <p class="quick-drawer-copy">
+      Tidak semua bisnis harus menjalankan semua channel sekaligus. Ceritakan kondisi usaha Anda, kami bantu pilihkan langkah paling masuk akal dari Website, SEO, Google Ads, atau Meta Ads.
+    </p>
+
+    <div class="quick-drawer-footer">
+      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="quick-drawer-cta">
+        Konsultasi Gratis Sekarang <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="quick-drawer-pills">
+        <a href="/harga/" class="quick-drawer-pill">HARGA</a>
+        <a href="/portfolio/" class="quick-drawer-pill">PORTFOLIO</a>
+        <a href="/insight/" class="quick-drawer-pill">INSIGHT</a>
       </div>
     </div>
   </aside>
+
+  <div class="search-modal-backdrop" data-search-backdrop></div>
+  <div id="dojo-search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="dojo-search-label" aria-hidden="true" data-search-modal>
+    <div class="search-modal-box">
+      <div class="search-modal-head">
+        <label id="dojo-search-label" for="dojo-search-input" class="sr-only">Cari layanan, halaman, atau panduan DOJO</label>
+        <span class="search-modal-ico" aria-hidden="true">{ICONS["search"]}</span>
+        <input id="dojo-search-input" type="search" placeholder="Cari Website, SEO, Google Ads, Meta Ads, atau artikel Insight..." autocomplete="off" data-search-input>
+        <button type="button" class="search-modal-close" aria-label="Tutup pencarian" data-search-close>Esc</button>
+      </div>
+      <div class="search-modal-results" data-search-results>
+        <div class="search-modal-hint">Ketik kata kunci untuk mencari halaman layanan atau artikel Insight UMKM.</div>
+      </div>
+    </div>
+  </div>
 
   <div class="mobile-menu" data-mobile-menu>
     {mobile_links_html}
     <a href="/kontak/" class="mobile-nav-link">Kontak <span>→</span></a>
     <div style="margin-top:20px;">
-      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-nav-cta" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
+      <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-wa-source="mobile-menu">Konsultasi Gratis →</a>
     </div>
   </div>
 
@@ -441,7 +457,7 @@ def render_page(
       <div class="footer-grid">
         <div>
           <a href="/" class="logo" aria-label="DOJO Home">
-            <img src="/assets/img/dojo-logo-light.png" alt="DOJO" class="logo-img" width="100" height="22">
+            <img src="/assets/img/dojo-logo.png" alt="DOJO" class="logo-img" width="100" height="22">
           </a>
           <p class="footer-brand-desc">
             <strong>Digital Optimization Journey</strong><br>

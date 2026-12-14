@@ -1,5 +1,6 @@
 """Build script to generate DOJO static website, sitemap.xml, and robots.txt."""
 
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -102,6 +103,21 @@ def main() -> None:
 </urlset>
 """
     write_page("sitemap.xml", sitemap_xml)
+
+    # Search index JSON (for client-side quick search modal)
+    search_items = [
+        {"title": svc["name"], "category": "Layanan", "desc": svc["home_desc"], "url": f"/layanan/{svc['slug']}/"}
+        for svc in SERVICES
+    ] + [
+        {"title": "Harga & Paket DOJO", "category": "Halaman", "desc": "Estimasi harga Website, SEO, Google Ads, Meta Ads, serta paket DOJO Launch & DOJO Growth.", "url": "/harga/"},
+        {"title": "Selected Projects & Portfolio", "category": "Halaman", "desc": "Studi kasus implementasi website, SEO, Google Ads, dan Meta Ads untuk UMKM.", "url": "/portfolio/"},
+        {"title": "Tentang DOJO", "category": "Halaman", "desc": "Prinsip kerja DOJO membantu UMKM membangun pertumbuhan digital secara terstruktur.", "url": "/tentang/"},
+        {"title": "Kontak & Konsultasi WhatsApp", "category": "Halaman", "desc": "Hubungi tim DOJO untuk konsultasi gratis strategi digital bisnis Anda.", "url": "/kontak/"},
+    ] + [
+        {"title": art["title"], "category": f"Insight · {art['category']}", "desc": art["excerpt"], "url": f"/insight/{art['slug']}/"}
+        for art in ARTICLES
+    ]
+    write_page("assets/js/search-index.json", json.dumps(search_items, ensure_ascii=False))
 
     # robots.txt
     robots_txt = f"""User-agent: *
