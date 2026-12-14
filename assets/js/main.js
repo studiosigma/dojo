@@ -12,7 +12,7 @@
     syncNavbarScroll();
   }
 
-  // Mega-menu interactive toggle for keyboard / touch users
+  // Mega-menu interactive toggle for keyboard / touch / anchor navigation
   const megaWrap = document.querySelector('[data-mega-wrap]');
   const megaTrigger = document.querySelector('[data-mega-trigger]');
   if (megaWrap && megaTrigger) {
@@ -25,7 +25,23 @@
       if (window.innerWidth > 960 && !megaWrap.classList.contains('is-open')) {
         e.preventDefault();
         setMegaOpen(true);
+        return;
       }
+      setMegaOpen(false);
+      megaWrap.classList.add('suppress-hover');
+      megaTrigger.blur();
+    });
+
+    megaWrap.addEventListener('mouseleave', () => {
+      megaWrap.classList.remove('suppress-hover');
+    });
+
+    megaWrap.querySelectorAll('.nav-mega-item').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMegaOpen(false);
+        megaWrap.classList.add('suppress-hover');
+        link.blur();
+      });
     });
 
     document.addEventListener('click', (e) => {
@@ -176,43 +192,38 @@
     });
   }
 
-  // Smart Mobile Sticky CTA: show after scrolling past hero, hide near final CTA
+  // Smart Mobile Sticky CTA: hide near hero, final CTA box, or footer
   const stickyCta = document.querySelector('.mobile-sticky-cta');
   if (stickyCta) {
     const heroSection = document.querySelector('.section-hero');
     const finalCtaBox = document.querySelector('.cta-box');
-    let heroVisible = Boolean(heroSection);
-    let finalCtaVisible = false;
+    const footerEl = document.querySelector('.footer');
+
+    function isInViewport(el) {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    }
 
     function syncStickyCta() {
-      const shouldShow = !heroVisible && !finalCtaVisible && window.scrollY > 180;
+      const heroVisible = isInViewport(heroSection);
+      const finalCtaVisible = isInViewport(finalCtaBox);
+      const footerVisible = isInViewport(footerEl);
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      const shouldShow = !heroVisible && !finalCtaVisible && !footerVisible && !nearBottom && window.scrollY > 180;
       stickyCta.classList.toggle('is-visible', shouldShow);
     }
 
     if ('IntersectionObserver' in window) {
-      if (heroSection) {
-        const heroObs = new IntersectionObserver(
-          (entries) => {
-            heroVisible = entries[0].isIntersecting;
-            syncStickyCta();
-          },
-          { threshold: 0.15 }
-        );
-        heroObs.observe(heroSection);
-      }
-      if (finalCtaBox) {
-        const finalObs = new IntersectionObserver(
-          (entries) => {
-            finalCtaVisible = entries[0].isIntersecting;
-            syncStickyCta();
-          },
-          { threshold: 0.15 }
-        );
-        finalObs.observe(finalCtaBox);
-      }
+      const stickyObs = new IntersectionObserver(syncStickyCta, { threshold: [0, 0.05] });
+      if (heroSection) stickyObs.observe(heroSection);
+      if (finalCtaBox) stickyObs.observe(finalCtaBox);
+      if (footerEl) stickyObs.observe(footerEl);
     }
 
     window.addEventListener('scroll', syncStickyCta, { passive: true });
+    window.addEventListener('resize', syncStickyCta, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(syncStickyCta, 60));
     syncStickyCta();
   }
 
@@ -235,23 +246,48 @@
     });
   });
 
-  // Subtle scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+  // Reliable Scroll Reveal (never leaves skipped/above-fold elements invisible on End or #hash jump)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if (reveals.length) {
+    function revealVisibleOrPassed() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh - 20) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+          revealVisibleOrPassed();
+        },
+        { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+    window.addEventListener('resize', revealVisibleOrPassed, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 60));
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('a[href*="#"]')) {
+        setTimeout(revealVisibleOrPassed, 80);
+        setTimeout(revealVisibleOrPassed, 350);
+      }
+    });
+    revealVisibleOrPassed();
   }
 
   // Insight category filter

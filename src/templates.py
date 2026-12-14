@@ -1,8 +1,20 @@
 """Shared HTML templates, SEO helpers, and UI components for DOJO."""
 
+import hashlib
 import json
 import html
+from pathlib import Path
 from urllib.parse import quote
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _asset_hash(rel_path: str) -> str:
+    return hashlib.sha256((_ROOT / rel_path).read_bytes()).hexdigest()[:8]
+
+
+CSS_VERSION = _asset_hash("assets/css/style.css")
+JS_VERSION = _asset_hash("assets/js/main.js")
 
 SITE_URL = "https://dojo.site"
 BRAND_NAME = "DOJO"
@@ -364,7 +376,7 @@ def render_page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
   {schema_tags}{ga4_snippet}
 </head>
 <body>
@@ -513,7 +525,7 @@ def render_page(
     <a href="{wa_link()}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-wa-source="mobile-sticky">Konsultasi Gratis via WhatsApp</a>
   </div>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v={JS_VERSION}" defer></script>
 </body>
 </html>
 """
