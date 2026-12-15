@@ -6,8 +6,8 @@ backend:
   # lalu aktifkan baris di bawah tanpa trailing slash:
   # base_url: https://dojo-cms-auth.workers.dev
 
-site_url: https://dojo.site
-display_url: https://dojo.site
+site_url: https://dojo-digital-marketing.vercel.app
+display_url: https://dojo-digital-marketing.vercel.app
 locale: id
 
 media_folder: "assets/img/insight"

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://dojo.site/sitemap.xml
+Sitemap: https://dojo-digital-marketing.vercel.app/sitemap.xml

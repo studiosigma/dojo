@@ -16,12 +16,13 @@ def _asset_hash(rel_path: str) -> str:
 CSS_VERSION = _asset_hash("assets/css/style.css")
 JS_VERSION = _asset_hash("assets/js/main.js")
 
-SITE_URL = "https://dojo.site"
+SITE_URL = "https://dojo-digital-marketing.vercel.app"  # Ganti ke custom domain Anda setelah domain aktif
 BRAND_NAME = "DOJO"
 BRAND_FULL = "DOJO — Digital Optimization Journey"
 WHATSAPP_NUMBER = "6287892251216"  # Nomor WhatsApp Business aktif (format 62...)
 WHATSAPP_DEFAULT_MSG = "Halo DOJO, saya ingin konsultasi mengenai digital marketing untuk bisnis saya."
 GA4_MEASUREMENT_ID = ""  # Opsional: isi mis. "G-XXXXXXXXXX" untuk mengaktifkan Google Analytics 4
+GOOGLE_SITE_VERIFICATION = ""  # Opsional: isi nilai `content` dari tag HTML Google Search Console
 
 
 def wa_link(message: str = WHATSAPP_DEFAULT_MSG) -> str:
@@ -266,6 +267,11 @@ def render_page(
     canonical = f"{SITE_URL}{path}"
     og_image = f"{SITE_URL}/assets/img/og-image.png"
     schema_tags = "\n  ".join(json_ld_script(s) for s in (schemas or []))
+    gsc_meta = (
+        f'\n  <meta name="google-site-verification" content="{html.escape(GOOGLE_SITE_VERIFICATION)}">'
+        if GOOGLE_SITE_VERIFICATION
+        else ""
+    )
     ga4_snippet = (
         f"""
   <!-- Google Analytics 4 -->
@@ -361,7 +367,7 @@ def render_page(
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <link rel="canonical" href="{canonical}">
-  <meta name="robots" content="{robots}">
+  <meta name="robots" content="{robots}">{gsc_meta}
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="theme-color" content="#213759">
 
